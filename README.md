@@ -144,7 +144,7 @@ Per attivarlo, una sola volta, sul computer:
 3. Salvali come secret del repository: `GMAIL_OAUTH_CLIENT_ID`, `GMAIL_OAUTH_CLIENT_SECRET`, `GMAIL_OAUTH_REFRESH_TOKEN`.
 4. Prova: `python gmail_api.py --prova tuo@indirizzo.it` (con i tre secret nell'ambiente).
 
-Limiti: circa 500 destinatari al giorno per un account @gmail.com; il mittente visto dagli iscritti diventa quell'account; se cambia la sua password Google revoca il token e va rifatto il passo 2 (il log dice «invalid_grant»). Copia identica nei tre repo.
+Limiti: circa 500 destinatari al giorno per un account @gmail.com; il mittente visto dagli iscritti diventa quell'account; se cambia la sua password Google revoca il token e va rifatto il passo 2 (il log dice «invalid_grant»). Copia identica in newsletter-pocus e Newsletter-NIV (EM spedisce gia' con il suo token OAuth).
 
 ## YouTube
 

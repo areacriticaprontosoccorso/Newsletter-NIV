@@ -24,7 +24,7 @@ Se la scheda del browser non si apre, copia l'indirizzo stampato nel terminale.
 Se Google non restituisce il refresh token, revoca l'accesso dell'app da
 https://myaccount.google.com/permissions e rifai la procedura.
 
-Copia identica nei tre repo.
+Copia identica nei due repo (newsletter-pocus, Newsletter-NIV).
 """
 import base64
 import hashlib

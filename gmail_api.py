@@ -38,7 +38,8 @@ Prova da riga di comando (con i tre secret nell'ambiente):
     python gmail_api.py                      # controlla il token e stampa l'account che spedisce
     python gmail_api.py --prova a@b.it       # manda una mail di prova a quell'indirizzo
 
-Copia identica nei tre repo (newsletter-ps, newsletter-pocus, Newsletter-NIV).
+Copia identica nei due repo che lo usano (newsletter-pocus, Newsletter-NIV): EM spedisce gia' con
+il suo token OAuth e non ne ha bisogno.
 """
 import copy
 import json
