@@ -1251,10 +1251,11 @@ def build_html(articoli, stato, podcast_allegato=None):
 </table></body></html>'''
 
 
-def genera_podcast(articoli, wl):
+def genera_podcast(articoli, wl, copione_file=None):
     """Il podcast della settimana, prima della mail: scrive articoli e schede in
     cfg.PODCAST_ARCHIVIO ed esegue 'podcast.py genera' in un processo separato, con un tempo massimo
-    (cfg.PODCAST_TIMEOUT_MAIL). Restituisce {"mp4": percorso, "mp3": percorso} (solo i file
+    (cfg.PODCAST_TIMEOUT_MAIL). Con `copione_file` (array JSON) usa quel copione e salta Claude.
+    Restituisce {"mp4": percorso, "mp3": percorso} (solo i file
     esistenti) o None. Mai eccezioni e mai bloccante: senza podcast la mail parte lo stesso."""
     try:
         if not getattr(cfg, "PODCAST_ABILITATO", False):
@@ -1285,7 +1286,8 @@ def genera_podcast(articoli, wl):
         log.info(f"Generazione del podcast (al massimo {cfg.PODCAST_TIMEOUT_MAIL // 60} minuti)...")
         inizio = time.time()
         try:
-            subprocess.run([sys.executable, script, "genera", "--archivio", cfg.PODCAST_ARCHIVIO],
+            subprocess.run([sys.executable, script, "genera", "--archivio", cfg.PODCAST_ARCHIVIO]
+                           + (["--copione", copione_file] if copione_file else []),
                            cwd=cfg.DIR_BASE, timeout=cfg.PODCAST_TIMEOUT_MAIL, check=False)
         except subprocess.TimeoutExpired:
             log.warning(f"Podcast interrotto dopo {cfg.PODCAST_TIMEOUT_MAIL // 60} minuti: "

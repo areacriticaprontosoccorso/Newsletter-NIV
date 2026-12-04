@@ -124,6 +124,25 @@ class Genera(unittest.TestCase):
                 mock.patch.object(nl.instagram, "genera_schede", side_effect=RuntimeError("boom")):
             self.assertIsNone(nl.genera_podcast(ART, self.WL))
 
+    def test_con_copione_file_lo_passa_a_podcast_py_e_senza_no(self):
+        """--copione salta Claude (rigenera_podcast); senza copione_file il comando e' quello di sempre."""
+        import json
+        for copione, atteso in (("/tmp/copione.json", True), (None, False)):
+            with self.subTest(copione=copione), tempfile.TemporaryDirectory() as d:
+                esito, arch = os.path.join(d, "esito.json"), os.path.join(d, "digest.json")
+                with mock.patch.object(cfg, "PODCAST_DIR", d), mock.patch.object(cfg, "PODCAST_ESITO", esito), \
+                        mock.patch.object(cfg, "PODCAST_ARCHIVIO", arch), \
+                        mock.patch.object(cfg, "PODCAST_ABILITATO", True), \
+                        mock.patch.object(cfg, "PODCAST_DIPENDENZE_OK", True), \
+                        mock.patch.object(cfg, "GEMINI_API_KEY", "k"), \
+                        mock.patch.object(nl.instagram, "genera_schede", return_value=(["s1.png"], [10])), \
+                        mock.patch.object(nl.subprocess, "run") as run:
+                    nl.genera_podcast(ART, self.WL, copione_file=copione)
+                comando = run.call_args[0][0]
+                self.assertEqual("--copione" in comando, atteso)
+                if atteso:
+                    self.assertEqual(comando[comando.index("--copione") + 1], copione)
+
 
 class SoloPodcast(unittest.TestCase):
     """SOLO_PODCAST: la mail col podcast va solo a AVVISI_EMAIL (o GMAIL_USER); niente iscritti,
