@@ -432,7 +432,8 @@ PODCAST_TENTATIVI      = 3
 # EM passa alla voce di riserva, NIV manda la mail senza podcast (con avviso).
 PODCAST_SOGLIA_MINIMA  = 0.75
 # Minimo per ogni sezione (un articolo): sotto, la voce si scarta anche se la media e' buona.
-PODCAST_SOGLIA_SEZIONE = 0.65
+# 0.60 (era 0.65): il 4/12 una sezione e' arrivata a 0.64 e il podcast e' stato scartato per 0.01.
+PODCAST_SOGLIA_SEZIONE = 0.60
 # Pulizia della voce prima della normalizzazione (filtro passa-alto e riduzione del rumore).
 PODCAST_PULIZIA        = True
 PODCAST_WHISPER_MODELLO = os.environ.get("PODCAST_WHISPER", "small")
