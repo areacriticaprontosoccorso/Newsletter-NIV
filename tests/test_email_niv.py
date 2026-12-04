@@ -6,6 +6,7 @@ import smtplib
 import sys
 import tempfile
 import unittest
+import uuid
 from unittest import mock
 
 RADICE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -22,10 +23,10 @@ WL = {"settimana": 49, "anno": 2026, "giorno": 4, "mese": "Dicembre"}
 
 class Ritentativi(unittest.TestCase):
     def _invia(self, effetti):
-        with mock.patch("smtplib.SMTP_SSL") as smtp, mock.patch.object(nl.time, "sleep") as pausa:
-            smtp.side_effect = effetti
+        with mock.patch.object(nl, "_smtp_apri") as apri, mock.patch.object(nl.time, "sleep") as pausa:
+            apri.side_effect = effetti
             ok = nl.invia_email("O", "<p>ciao</p>", ["a@example.org"])
-        return ok, smtp, pausa
+        return ok, apri, pausa
 
     @staticmethod
     def _riuscito():
@@ -34,26 +35,49 @@ class Ritentativi(unittest.TestCase):
     def test_riesce_al_terzo_tentativo(self):
         d = smtplib.SMTPServerDisconnected("Connection unexpectedly closed")
         with self.assertLogs(nl.log, "WARNING") as lg:
-            ok, smtp, pausa = self._invia([d, d, self._riuscito()])
+            ok, apri, pausa = self._invia([d, d, self._riuscito()])
         self.assertTrue(ok)
         self.assertEqual([c.args[0] for c in pausa.call_args_list], list(cfg.SMTP_PAUSE_S))
-        self.assertEqual(smtp.call_count, 3)
-        self.assertTrue(any("riprovo" in r for r in lg.output))
+        self.assertEqual([c.args[0] for c in apri.call_args_list], [0, 1, 2])   # 465, 587, 465
+        self.assertTrue(any("587/STARTTLS" in r and "fase: connessione" in r for r in lg.output))
 
     def test_sempre_chiusa_errore_alla_fine(self):
         d = smtplib.SMTPServerDisconnected("Connection unexpectedly closed")
-        with self.assertLogs(nl.log, "ERROR"):
-            ok, smtp, pausa = self._invia([d] * (len(cfg.SMTP_PAUSE_S) + 1))
+        with self.assertLogs(nl.log, "ERROR") as lg:
+            ok, apri, pausa = self._invia([d] * (len(cfg.SMTP_PAUSE_S) + 1))
         self.assertFalse(ok)
-        self.assertEqual(smtp.call_count, len(cfg.SMTP_PAUSE_S) + 1)
+        self.assertEqual(apri.call_count, len(cfg.SMTP_PAUSE_S) + 1)
+        self.assertTrue(any("fase: connessione" in r for r in lg.output))
 
-    def test_errore_di_accesso_non_si_ripete(self):
-        e = smtplib.SMTPAuthenticationError(535, b"bad credentials")
-        with self.assertLogs(nl.log, "ERROR"):
-            ok, smtp, pausa = self._invia([e])
+    def test_errore_di_accesso_non_si_ripete_e_dice_la_fase(self):
+        server = mock.MagicMock()
+        server.__enter__.return_value = server
+        server.login.side_effect = smtplib.SMTPAuthenticationError(535, b"bad credentials")
+        with self.assertLogs(nl.log, "ERROR") as lg:
+            ok, apri, pausa = self._invia([server])
         self.assertFalse(ok)
-        self.assertEqual(smtp.call_count, 1)
+        self.assertEqual(apri.call_count, 1)
         pausa.assert_not_called()
+        self.assertTrue(any("fase: accesso" in r and "535" in r for r in lg.output))
+
+    def test_connessione_chiusa_durante_l_accesso_riprova(self):
+        server = mock.MagicMock()
+        server.__enter__.return_value = server
+        server.login.side_effect = smtplib.SMTPServerDisconnected("Connection unexpectedly closed")
+        with self.assertLogs(nl.log, "WARNING") as lg:
+            ok, apri, pausa = self._invia([server, self._riuscito()])
+        self.assertTrue(ok)
+        self.assertTrue(any("fase: accesso" in r for r in lg.output))
+
+    def test_la_password_non_finisce_nel_log(self):
+        server = mock.MagicMock()
+        server.__enter__.return_value = server
+        server.login.side_effect = smtplib.SMTPAuthenticationError(535, b"bad credentials")
+        valore = uuid.uuid4().hex                       # generato al volo: nessuna credenziale nel codice
+        with mock.patch.object(cfg, "GMAIL_APP_PASSWORD", valore), \
+                self.assertLogs(nl.log, "ERROR") as lg:
+            self._invia([server])
+        self.assertFalse(any(valore in r for r in lg.output))
 
 
 class RinvioMail(unittest.TestCase):

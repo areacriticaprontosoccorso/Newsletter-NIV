@@ -1322,6 +1322,18 @@ def allegato_podcast(podcast):
     return None
 
 
+def _smtp_apri(tentativo):
+    """Connessione a Gmail: porta 465 (SSL) al 1o e 3o tentativo, 587 (STARTTLS) al 2o, nel caso sia
+    la 465 a essere bloccata. Restituisce il server (da usare con 'with')."""
+    if tentativo % 2 == 1:
+        s = smtplib.SMTP("smtp.gmail.com", 587, timeout=60)
+        s.ehlo()
+        s.starttls()
+        s.ehlo()
+        return s
+    return smtplib.SMTP_SSL("smtp.gmail.com", 465, timeout=60)
+
+
 def invia_email(oggetto, html_body, destinatari, media=None):
     """Spedisce la newsletter (Bcc). `media`: il podcast da allegare (MP4 o MP3), facoltativo."""
     corpo = MIMEMultipart("alternative")
@@ -1351,9 +1363,13 @@ def invia_email(oggetto, html_body, destinatari, media=None):
     msg["Bcc"]     = ", ".join(destinatari)
     pause = list(getattr(cfg, "SMTP_PAUSE_S", ()))
     for tentativo in range(len(pause) + 1):
+        porta = "587/STARTTLS" if tentativo % 2 else "465/SSL"
+        fase = "connessione"
         try:
-            with smtplib.SMTP_SSL("smtp.gmail.com", 465) as smtp:
+            with _smtp_apri(tentativo) as smtp:
+                fase = "accesso"
                 smtp.login(cfg.GMAIL_USER, cfg.GMAIL_APP_PASSWORD)
+                fase = "invio"
                 smtp.send_message(msg)
             log.info(f"Email inviata a {len(destinatari)} destinatari (Bcc)"
                      + (f", podcast {os.path.basename(media)} allegato" if media else "")
@@ -1362,12 +1378,12 @@ def invia_email(oggetto, html_body, destinatari, media=None):
         except (smtplib.SMTPServerDisconnected, ConnectionError, TimeoutError) as e:
             # Gmail ha chiuso la connessione (limite, controllo di sicurezza): si riprova dopo una pausa
             if tentativo >= len(pause):
-                log.error(f"Invio fallito: {e}")
+                log.error(f"Invio fallito ({porta}, fase: {fase}): {e}")
                 return False
-            log.warning(f"Invio SMTP: {e} - riprovo tra {pause[tentativo]} s")
+            log.warning(f"Invio SMTP ({porta}, fase: {fase}): {e} - riprovo tra {pause[tentativo]} s")
             time.sleep(pause[tentativo])
         except Exception as e:
-            log.error(f"Invio fallito: {e}")
+            log.error(f"Invio fallito ({porta}, fase: {fase}): {e}")
             return False
     return False
 
