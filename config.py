@@ -15,7 +15,9 @@ import os
 ANTHROPIC_API_KEY  = os.environ.get("ANTHROPIC_API_KEY", "")
 ANTHROPIC_MODEL    = "claude-sonnet-5"
 GMAIL_USER         = os.environ.get("GMAIL_USER", "")
-GMAIL_APP_PASSWORD = os.environ.get("GMAIL_APP_PASSWORD", "")
+# La password app Google si copia con gli spazi ("abcd efgh ijkl mnop"): spazi, a capo e tab non fanno
+# parte della password, e un secret incollato male farebbe chiudere il login a Gmail.
+GMAIL_APP_PASSWORD = "".join(os.environ.get("GMAIL_APP_PASSWORD", "").split())
 
 # Modalità prova a vuoto: esegue tutta la pipeline (feed, efetch, filtro, sintesi)
 # ma NON invia né email né Telegram; scrive l'HTML su file e logga la selezione.
