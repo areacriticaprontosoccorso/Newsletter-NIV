@@ -298,3 +298,764 @@
 2026-11-06 09:07:37,022 [WARNING] Nessun articolo validato dai filtri NIV/EM
 2026-11-06 09:07:37,022 [INFO] Sintesi gruppo 'misto': 2 articoli in una chiamata
 2026-11-06 09:07:37,022 [INFO] Sintesi gruppo 'niv': 1 articoli in una chiamata
+2026-12-04 08:30:30,608 [INFO] Email (prova a vuoto): anteprima in anteprima_digest.html, podcast podcast-s49-2026.mp4
+2026-12-04 08:30:30,609 [INFO] Email: rimando la newsletter della settimana 49/2026 a 2 destinatari
+2026-12-04 08:30:30,609 [INFO] === Email: OK ===
+2026-12-04 08:30:30,611 [INFO] Email: rimando la newsletter della settimana 49/2026 a 2 destinatari
+2026-12-04 08:30:30,611 [WARNING] Invio con il podcast fallito: riprovo senza allegato
+2026-12-04 08:30:30,611 [INFO] === Email: FALLITO ===
+2026-12-04 08:30:30,612 [INFO] Email: rimando la newsletter della settimana 49/2026 a 2 destinatari
+2026-12-04 08:30:30,612 [INFO] === Email: OK ===
+2026-12-04 08:30:30,619 [INFO] === Ripubblicazione: email ===
+2026-12-04 08:30:30,620 [ERROR] Email: non rimandata (boom)
+2026-12-04 08:30:30,620 [INFO] === Ripubblicazione finita ===
+2026-12-04 08:30:30,622 [INFO] === Ripubblicazione: email ===
+2026-12-04 08:30:30,623 [INFO] === Ripubblicazione finita ===
+2026-12-04 08:30:30,628 [INFO] === Ripubblicazione: email ===
+2026-12-04 08:30:30,629 [INFO] === Ripubblicazione finita ===
+2026-12-04 08:31:52,199 [WARNING] Archivio non scritto: [Errno 2] No such file or directory: '/proc/vietato'
+2026-12-04 08:31:52,200 [INFO] Archivio scritto in /tmp/tmpz05jy96c/digest-s07-2026.json
+2026-12-04 08:31:52,203 [INFO] Avviso inviato
+2026-12-04 08:31:52,204 [INFO] Avviso inviato
+2026-12-04 08:31:52,205 [WARNING] Avviso non inviato: rete
+2026-12-04 08:31:52,206 [INFO] Avviso inviato
+2026-12-04 08:31:52,206 [WARNING] Avviso non inviato: mancano GMAIL_USER / AVVISI_EMAIL
+2026-12-04 08:31:52,207 [INFO] Nessun problema: nessun avviso
+2026-12-04 08:31:52,208 [INFO] Prova (dry_run / solo_*): nessun avviso
+2026-12-04 08:31:52,209 [INFO] Prova (dry_run / solo_*): nessun avviso
+2026-12-04 08:31:52,209 [INFO] Prova (dry_run / solo_*): nessun avviso
+2026-12-04 08:31:52,212 [WARNING] Instagram: prima immagine non generata (disco)
+2026-12-04 08:31:52,213 [WARNING] Instagram: pagina di iscrizione '/tmp/tmpgbr2ty29/non-esiste.html' non trovata - niente prima immagine
+2026-12-04 08:31:53,571 [INFO] Instagram: prima immagine con la pagina di iscrizione (96 KB)
+2026-12-04 08:31:53,582 [WARNING] corsi.json non leggibile, nessun avviso corsi: Expecting property name enclosed in double quotes: line 1 column 3 (char 2)
+2026-12-04 08:31:53,584 [INFO] 3 corsi in programma: ne annuncio i primi 2
+2026-12-04 08:31:53,585 [WARNING] voce 1 ignorata: servono 'titolo' e 'data_inizio' (AAAA-MM-GG)
+2026-12-04 08:31:53,585 [WARNING] voce 2 ignorata: servono 'titolo' e 'data_inizio' (AAAA-MM-GG)
+2026-12-04 08:31:53,586 [INFO] Corso 'Corso POCUS': non in questa settimana (ogni 2 settimane)
+2026-12-04 08:31:53,586 [INFO] Corso 'Corso POCUS': non in questa settimana (ogni 2 settimane)
+2026-12-04 08:31:53,587 [INFO] Corso 'Corso POCUS': non in questa settimana (ogni 2 settimane)
+2026-12-04 08:31:53,587 [INFO] Corso 'Corso POCUS': non in questa settimana (ogni 2 settimane)
+2026-12-04 08:31:53,588 [INFO] Corso 'Corso POCUS': non in questa settimana (ogni 2 settimane)
+2026-12-04 08:31:53,588 [WARNING] voce 1 (Corso POCUS): 'ogni_settimane' deve essere un numero da 1 a 8; uso 1 (ogni settimana)
+2026-12-04 08:31:53,594 [WARNING] immagine 'locandine/corso uno.png' ignorata (file 'locandine/corso uno.png' troppo grande (0 KB, massimo 0 KB)): l'avviso esce senza locandina
+2026-12-04 08:31:53,594 [WARNING] immagine 'locandine/non_esiste.png' ignorata (file 'locandine/non_esiste.png' non trovato nel repo): l'avviso esce senza locandina
+2026-12-04 08:31:53,595 [WARNING] immagine '../segreto.png' ignorata (deve essere un percorso nel repo (es. locandine/corso.jpg; formati jpg, png, gif) o un URL https): l'avviso esce senza locandina
+2026-12-04 08:31:53,595 [WARNING] immagine '/etc/passwd.png' ignorata (deve essere un percorso nel repo (es. locandine/corso.jpg; formati jpg, png, gif) o un URL https): l'avviso esce senza locandina
+2026-12-04 08:31:53,596 [WARNING] immagine 'locandine/corso uno.exe' ignorata (deve essere un percorso nel repo (es. locandine/corso.jpg; formati jpg, png, gif) o un URL https): l'avviso esce senza locandina
+2026-12-04 08:31:53,597 [WARNING] immagine 'javascript:alert(1)' ignorata (deve essere un percorso nel repo (es. locandine/corso.jpg; formati jpg, png, gif) o un URL https): l'avviso esce senza locandina
+2026-12-04 08:31:53,597 [WARNING] immagine 'ftp://a/b.png' ignorata (file 'ftp://a/b.png' non trovato nel repo): l'avviso esce senza locandina
+2026-12-04 08:31:53,605 [INFO] Telegram: inviati 4/4 messaggi al canale
+2026-12-04 08:31:53,607 [INFO] Telegram: inviati 3/3 messaggi al canale
+2026-12-04 08:31:53,609 [INFO] Email (prova a vuoto): anteprima in anteprima_digest.html, podcast podcast-s49-2026.mp4
+2026-12-04 08:31:53,610 [INFO] Email: rimando la newsletter della settimana 49/2026 a 2 destinatari
+2026-12-04 08:31:53,610 [INFO] === Email: OK ===
+2026-12-04 08:31:53,613 [INFO] Email: rimando la newsletter della settimana 49/2026 a 2 destinatari
+2026-12-04 08:31:53,613 [WARNING] Invio con il podcast fallito: riprovo senza allegato
+2026-12-04 08:31:53,613 [INFO] === Email: FALLITO ===
+2026-12-04 08:31:53,614 [INFO] Email: rimando la newsletter della settimana 49/2026 a 2 destinatari
+2026-12-04 08:31:53,614 [INFO] === Email: OK ===
+2026-12-04 08:31:53,621 [INFO] === Ripubblicazione: email ===
+2026-12-04 08:31:53,622 [ERROR] Email: non rimandata (boom)
+2026-12-04 08:31:53,622 [INFO] === Ripubblicazione finita ===
+2026-12-04 08:31:53,625 [INFO] === Ripubblicazione: email ===
+2026-12-04 08:31:53,625 [INFO] === Ripubblicazione finita ===
+2026-12-04 08:31:53,627 [INFO] === Ripubblicazione: email ===
+2026-12-04 08:31:53,628 [INFO] === Ripubblicazione finita ===
+2026-12-04 08:31:53,630 [INFO] Instagram: pubblicato (3 diapositive) -> POST1
+2026-12-04 08:31:53,631 [ERROR] Instagram: pubblicazione fallita (HTTP 400: token scaduto)
+2026-12-04 08:31:53,633 [INFO] Instagram: pubblicato (10 diapositive) -> POST1
+2026-12-04 08:31:53,634 [ERROR] Instagram: pubblicazione fallita (Instagram ha rifiutato il contenuto (ERROR))
+2026-12-04 08:31:53,634 [INFO] Instagram: pubblicato (1 diapositive) -> POST1
+2026-12-04 08:31:54,277 [INFO] Instagram: niente da pubblicare
+2026-12-04 08:31:54,827 [INFO] Instagram (prova a vuoto): 1 diapositive e didascalia in /tmp/tmpky7loanx/ig/
+2026-12-04 08:31:54,832 [WARNING] Instagram: IG_USER_ID, FB_PAGE_ID o token (IG_PAGE_TOKEN / FB_PAGE_TOKEN) mancanti - non pubblico
+2026-12-04 08:31:54,838 [ERROR] Instagram: Reel non pubblicato (creazione del contenitore: HTTP 400: token scaduto)
+2026-12-04 08:31:54,839 [INFO] Instagram: Reel pubblicato -> REEL1
+2026-12-04 08:31:54,840 [WARNING] Instagram: stato del contenitore CONT: {'status_code': 'ERROR'}
+2026-12-04 08:31:54,840 [WARNING] Instagram: Reel, elaborazione non riuscita (Instagram ha rifiutato il contenuto (ERROR)) - tentativo 1, riprovo tra 30 s
+2026-12-04 08:31:54,842 [WARNING] Instagram: stato del contenitore CONT: {'status_code': 'ERROR'}
+2026-12-04 08:31:54,842 [WARNING] Instagram: Reel, elaborazione non riuscita (Instagram ha rifiutato il contenuto (ERROR)) - tentativo 2, riprovo tra 90 s
+2026-12-04 08:31:54,842 [WARNING] Instagram: stato del contenitore CONT: {'status_code': 'ERROR'}
+2026-12-04 08:31:54,842 [ERROR] Instagram: Reel non pubblicato (elaborazione: Instagram ha rifiutato il contenuto (ERROR))
+2026-12-04 08:31:59,241 [INFO] Instagram: Reel delle schede pronto (0.1 MB)
+2026-12-04 08:31:59,241 [ERROR] Instagram: Reel delle schede non creato (boom)
+2026-12-04 08:31:59,717 [INFO] Instagram (prova a vuoto): 1 diapositive e didascalia in /tmp/tmpqw_1s0k8/ig/
+2026-12-04 08:32:02,558 [INFO] Instagram (prova a vuoto): Reel delle schede 0.1 MB in /tmp/tmpqw_1s0k8/ig/reel-schede.mp4
+2026-12-04 08:32:05,675 [INFO] Instagram: Reel delle schede pronto (0.1 MB)
+2026-12-04 08:32:08,913 [INFO] Instagram (prova a vuoto): Reel del podcast 6 s, 0.1 MB in /tmp/tmpjnoytprt/ig/reel-podcast.mp4
+2026-12-04 08:32:08,922 [INFO] Instagram: nessun video del podcast, niente Reel dell'estratto
+2026-12-04 08:32:08,922 [INFO] Instagram: nessun video del podcast, niente Reel dell'estratto
+2026-12-04 08:32:09,530 [ERROR] Instagram: pubblicazione fallita (HTTP 500)
+2026-12-04 08:32:09,530 [WARNING] Instagram: contenuto non ancora pronto - tentativo 1, riprovo tra 20 s
+2026-12-04 08:32:09,531 [WARNING] Instagram: contenuto non ancora pronto - tentativo 2, riprovo tra 20 s
+2026-12-04 08:32:09,531 [INFO] Instagram: pubblicato (2 diapositive) -> POST
+2026-12-04 08:32:09,531 [INFO] Instagram: riprovo il Reel prendendo il video da Facebook
+2026-12-04 08:32:09,531 [INFO] Instagram: Reel pubblicato -> POST
+2026-12-04 08:32:09,531 [WARNING] Instagram: contenuto non ancora pronto - tentativo 1, riprovo tra 20 s
+2026-12-04 08:32:09,531 [WARNING] Instagram: contenuto non ancora pronto - tentativo 2, riprovo tra 20 s
+2026-12-04 08:32:09,532 [WARNING] Instagram: contenuto non ancora pronto - tentativo 3, riprovo tra 20 s
+2026-12-04 08:32:09,532 [ERROR] Instagram: pubblicazione fallita (HTTP 400: {"error":{"message":"Media ID is not available","code":9007,"error_subcode":2207027}})
+2026-12-04 08:32:09,532 [ERROR] Instagram: Reel non pubblicato (caricamento del video: HTTP 400: token scaduto)
+2026-12-04 08:32:09,532 [WARNING] Instagram: stato del contenitore C1: {'status_code': 'FINISHED'}
+2026-12-04 08:32:09,532 [WARNING] Instagram: Reel, caricamento del video non riuscita (HTTP 400: ProcessingFailedError) - tentativo 1, riprovo tra 30 s
+2026-12-04 08:32:09,532 [WARNING] Instagram: stato del contenitore C2: {'status_code': 'FINISHED'}
+2026-12-04 08:32:09,532 [WARNING] Instagram: Reel, caricamento del video non riuscita (HTTP 400: ProcessingFailedError) - tentativo 2, riprovo tra 90 s
+2026-12-04 08:32:09,532 [INFO] Instagram: Reel pubblicato -> REEL
+2026-12-04 08:32:09,532 [WARNING] Instagram: stato del contenitore C1: {'status_code': 'FINISHED'}
+2026-12-04 08:32:09,533 [WARNING] Instagram: Reel, caricamento del video non riuscita (HTTP 400: {"type":"ProcessingFailedError","message":"Request processing failed"}) - tentativo 1, riprovo tra 30 s
+2026-12-04 08:32:09,533 [INFO] Instagram: Reel pubblicato -> REEL
+2026-12-04 08:32:09,533 [ERROR] Instagram: Reel non pubblicato (pubblicazione: HTTP 500)
+2026-12-04 08:32:09,533 [WARNING] Instagram: stato del contenitore C1: {'status_code': 'FINISHED'}
+2026-12-04 08:32:09,533 [WARNING] Instagram: Reel, caricamento del video non riuscita (HTTP 400: ProcessingFailedError) - tentativo 1, riprovo tra 30 s
+2026-12-04 08:32:09,533 [WARNING] Instagram: stato del contenitore C2: {'status_code': 'FINISHED'}
+2026-12-04 08:32:09,534 [WARNING] Instagram: Reel, caricamento del video non riuscita (HTTP 400: ProcessingFailedError) - tentativo 2, riprovo tra 90 s
+2026-12-04 08:32:09,534 [WARNING] Instagram: stato del contenitore C3: {'status_code': 'FINISHED'}
+2026-12-04 08:32:09,534 [ERROR] Instagram: Reel non pubblicato (caricamento del video: HTTP 400: ProcessingFailedError)
+2026-12-04 08:33:04,760 [INFO] LinkedIn (prova a vuoto): podcast completo; titolo e testo in /tmp/tmpkybyhk19/
+2026-12-04 08:33:04,763 [INFO] LinkedIn: LINKEDIN_TOKEN / LINKEDIN_AUTORE mancanti - non pubblico
+2026-12-04 08:33:04,766 [INFO] LinkedIn: video pubblicato -> urn:li:share:9 (0.0 MB)
+2026-12-04 08:33:05,271 [WARNING] JSON non valido (Expecting ',' delimiter, posizione 35 di 213): ...'[{"pmid": "1", "sintesi": "Soglie "adattive" in 300 pazienti.", "rilevanza": "ok", "limite": "ok", "tipo": "conferma"},\n {"pmid": "2", "sintesi": "Normale.", "rilevanza": "ok", "limite"'...
+2026-12-04 08:33:05,271 [WARNING]     recuperati 2 oggetti dalla risposta non valida
+2026-12-04 08:33:05,273 [INFO] Filtro NIV+EM (una chiamata) su 8 candidati -> max 5
+2026-12-04 08:33:05,273 [ERROR] Filtro NIV+EM fallito (API non disponibile)
+2026-12-04 08:33:05,273 [ERROR] Filtro non eseguito: nessun articolo selezionato, invio da annullare
+2026-12-04 08:33:05,273 [INFO] Filtro NIV+EM (una chiamata) su 8 candidati -> max 5
+2026-12-04 08:33:05,273 [INFO]     [NIV] 10000000 — tema 10000000 (non-invasiva) — pertinente
+2026-12-04 08:33:05,273 [INFO] Articoli NIV pertinenti: 1 (1 non invasiva, 0 collegata); sostitutivi EM: 0; riserva EM: 0
+2026-12-04 08:33:05,273 [INFO] Filtro NIV+EM (una chiamata) su 8 candidati -> max 5
+2026-12-04 08:33:05,273 [WARNING]     [NIV] PMID non tra i candidati, ignorato: '99999999'
+2026-12-04 08:33:05,274 [INFO] Articoli NIV pertinenti: 0 (0 non invasiva, 0 collegata); sostitutivi EM: 0; riserva EM: 0
+2026-12-04 08:33:05,274 [WARNING] Nessun articolo validato dai filtri NIV/EM
+2026-12-04 08:33:05,274 [INFO] Filtro NIV stretto su 8 candidati -> max 5
+2026-12-04 08:33:05,274 [INFO]     [NIV] 10000000 — tema 10000000 (non-invasiva) — pertinente
+2026-12-04 08:33:05,274 [INFO] Articoli NIV pertinenti: 1 (1 non invasiva, 0 collegata)
+2026-12-04 08:33:05,274 [INFO] Filtro NIV+EM (una chiamata) su 8 candidati -> max 5
+2026-12-04 08:33:05,274 [INFO]     [NIV] 10000000 — tema 10000000 (non-invasiva) — pertinente
+2026-12-04 08:33:05,274 [INFO]     [NIV] 10000001 — tema 10000001 (non-invasiva) — pertinente
+2026-12-04 08:33:05,274 [INFO]     [NIV] 10000002 — tema 10000002 (non-invasiva) — pertinente
+2026-12-04 08:33:05,274 [INFO]     [NIV] 10000003 — tema 10000003 (non-invasiva) — pertinente
+2026-12-04 08:33:05,274 [INFO]     [EM] 10000004 — tema 10000004 (non-invasiva) — pertinente
+2026-12-04 08:33:05,274 [INFO]     [EM] 10000005 — tema 10000005 (non-invasiva) — pertinente
+2026-12-04 08:33:05,274 [INFO]     [EM] 10000006 — tema 10000006 (non-invasiva) — pertinente
+2026-12-04 08:33:05,275 [INFO]     [EM] 10000007 — tema 10000007 (non-invasiva) — pertinente
+2026-12-04 08:33:05,275 [INFO] Articoli NIV pertinenti: 4 (4 non invasiva, 0 collegata); sostitutivi EM: 1; riserva EM: 3
+2026-12-04 08:33:05,275 [INFO] Filtro NIV+EM (una chiamata) su 8 candidati -> max 5
+2026-12-04 08:33:05,275 [INFO]     [NIV] 10000000 — tema 10000000 (non-invasiva) — pertinente
+2026-12-04 08:33:05,275 [INFO]     [EM] 10000001 — tema 10000001 (non-invasiva) — pertinente
+2026-12-04 08:33:05,275 [INFO] Articoli NIV pertinenti: 1 (1 non invasiva, 0 collegata); sostitutivi EM: 1; riserva EM: 0
+2026-12-04 08:33:05,275 [INFO] Filtro NIV+EM (una chiamata) su 8 candidati -> max 5
+2026-12-04 08:33:05,275 [INFO]     [NIV] 10000000 — tema 10000000 (collegata) — pertinente
+2026-12-04 08:33:05,275 [INFO]     [NIV] 10000001 — tema 10000001 (collegata) — pertinente
+2026-12-04 08:33:05,275 [INFO]     [NIV] 10000002 in riserva: già 2 articoli di ventilazione invasiva collegata
+2026-12-04 08:33:05,275 [INFO]     [NIV] 10000003 in riserva: già 2 articoli di ventilazione invasiva collegata
+2026-12-04 08:33:05,275 [INFO] Articoli NIV pertinenti: 2 (0 non invasiva, 2 collegata); sostitutivi EM: 0; riserva EM: 0
+2026-12-04 08:33:05,276 [INFO] Filtro NIV+EM (una chiamata) su 8 candidati -> max 5
+2026-12-04 08:33:05,276 [INFO]     [NIV] 10000000 — tema 10000000 (non-invasiva) — pertinente
+2026-12-04 08:33:05,276 [INFO]     [EM] 10000001 — tema 10000001 (non-invasiva) — pertinente
+2026-12-04 08:33:05,276 [INFO] Articoli NIV pertinenti: 1 (1 non invasiva, 0 collegata); sostitutivi EM: 1; riserva EM: 0
+2026-12-04 08:33:05,276 [INFO] Filtro NIV+EM (una chiamata) su 8 candidati -> max 5
+2026-12-04 08:33:05,276 [INFO] Articoli NIV pertinenti: 0 (0 non invasiva, 0 collegata); sostitutivi EM: 0; riserva EM: 0
+2026-12-04 08:33:05,276 [WARNING] Nessun articolo validato dai filtri NIV/EM
+2026-12-04 08:33:05,276 [INFO] Sintesi gruppo 'misto': 2 articoli in una chiamata
+2026-12-04 08:33:05,277 [INFO] Sintesi gruppo 'niv': 1 articoli in una chiamata
+2026-12-04 08:33:05,283 [WARNING] Podcast: il video e' ancora in elaborazione su Facebook (stato 'processing'): non verificato
+2026-12-04 08:33:05,288 [WARNING] Podcast: durata del video su Facebook non leggibile (rete)
+2026-12-04 08:33:05,291 [INFO] Podcast: video su Facebook controllato (144 s su 144 s)
+2026-12-04 08:33:05,291 [WARNING] Podcast: durata del video su Facebook non leggibile (rete)
+2026-12-04 08:33:05,296 [WARNING] Podcast mp4 non allegabile: 0.0 MB, massimo 0.001
+2026-12-04 08:33:05,296 [WARNING] Podcast mp3 non allegabile: 0.0 MB, massimo 0.001
+2026-12-04 08:33:05,297 [WARNING] Podcast non generato (boom): la newsletter parte senza
+2026-12-04 08:33:05,297 [INFO] Generazione del podcast (al massimo 25 minuti)...
+2026-12-04 08:33:05,297 [INFO] Podcast pronto in 0 minuti: /tmp/tmpfaozarkr/p.mp4
+2026-12-04 08:33:05,298 [WARNING] Podcast non generato: manca il secret GEMINI_API_KEY
+2026-12-04 08:33:05,298 [WARNING] Podcast non allegato (/non/esiste.mp4): [Errno 2] No such file or directory: '/non/esiste.mp4'
+2026-12-04 08:33:05,299 [INFO] Email inviata a 1 destinatari (Bcc)
+2026-12-04 08:33:05,300 [INFO] Email inviata a 1 destinatari (Bcc)
+2026-12-04 08:33:05,301 [INFO] Email inviata a 1 destinatari (Bcc), podcast podcast-s46-2026.mp4 allegato
+2026-12-04 08:33:05,306 [INFO] === NIV Weekly Digest - settimana 49/2026 ===
+2026-12-04 08:33:05,306 [WARNING] === MODALITA' SOLO PODCAST: la mail col podcast va solo a AVVISI_EMAIL, niente iscritti, Telegram o social ===
+2026-12-04 08:33:05,306 [INFO] Selezione finale: 1 articoli (1 NIV + 0 EM)
+2026-12-04 08:33:05,306 [INFO] Archivio scritto in archivio/digest-s49-2026.json
+2026-12-04 08:33:05,306 [INFO] === Solo podcast: mail di prova inviata ===
+2026-12-04 08:33:05,307 [INFO] === NIV Weekly Digest - settimana 49/2026 ===
+2026-12-04 08:33:05,307 [WARNING] === MODALITA' SOLO PODCAST: la mail col podcast va solo a AVVISI_EMAIL, niente iscritti, Telegram o social ===
+2026-12-04 08:33:05,307 [INFO] Selezione finale: 1 articoli (1 NIV + 0 EM)
+2026-12-04 08:33:05,308 [INFO] Archivio scritto in archivio/digest-s49-2026.json
+2026-12-04 08:33:05,308 [ERROR] Solo podcast: podcast non generato (vedi le righe 'Podcast' e 'Gemini')
+2026-12-04 08:33:05,309 [INFO] === NIV Weekly Digest - settimana 49/2026 ===
+2026-12-04 08:33:05,309 [WARNING] === MODALITA' SOLO PODCAST: la mail col podcast va solo a GMAIL_USER, niente iscritti, Telegram o social ===
+2026-12-04 08:33:05,309 [INFO] Selezione finale: 1 articoli (1 NIV + 0 EM)
+2026-12-04 08:33:05,309 [INFO] Archivio scritto in archivio/digest-s49-2026.json
+2026-12-04 08:33:05,309 [INFO] === Solo podcast: mail di prova inviata ===
+2026-12-04 08:33:05,316 [INFO] Facebook (prova a vuoto): Reel schede, stesso video di Instagram; descrizione in /tmp/tmpq3mwi04c/
+2026-12-04 08:33:05,316 [WARNING] Facebook: FB_PAGE_ID o FB_PAGE_TOKEN mancanti - Reel non pubblicato
+2026-12-04 08:33:05,318 [WARNING] Facebook: Reel ancora in elaborazione dopo 0 s (stato ''): controllare sulla Pagina
+2026-12-04 08:33:05,318 [INFO] Facebook: Reel pubblicato -> V1
+2026-12-04 08:33:05,319 [ERROR] Facebook: Reel non pubblicato (HTTP 400)
+2026-12-04 08:33:05,319 [WARNING] Facebook: Reel ancora in elaborazione dopo 300 s (stato ''): controllare sulla Pagina
+2026-12-04 08:33:05,319 [INFO] Facebook: Reel pubblicato -> V
+2026-12-04 08:33:05,322 [INFO] Facebook: Reel pubblicato -> V1
+2026-12-04 08:33:05,323 [ERROR] Facebook: Reel non pubblicato (Facebook ha rifiutato il video (stato error) )
+2026-12-04 08:33:05,324 [WARNING] Facebook: Reel di 91 s fuori dai limiti (3-90 s) - non pubblicato
+2026-12-04 08:33:05,325 [WARNING] Facebook: Reel di 2 s fuori dai limiti (3-90 s) - non pubblicato
+2026-12-04 08:33:05,328 [INFO] Instagram: riprovo il Reel facendo scaricare il video da un indirizzo pubblico (GitHub)
+2026-12-04 08:33:05,330 [INFO] Instagram: riprovo il Reel facendo scaricare il video da un indirizzo pubblico (GitHub)
+2026-12-04 08:33:05,333 [ERROR] Instagram: Reel non pubblicato (video su GitHub: HTTP 403: Resource not accessible)
+2026-12-04 08:33:05,339 [INFO]   Gemini m: 3 blocchi
+2026-12-04 08:33:05,381 [INFO]   Gemini m: 3 blocchi
+2026-12-04 08:33:05,382 [INFO]   Gemini m: 3 blocchi
+2026-12-04 08:33:05,471 [INFO]   Gemini m: 3 blocchi
+2026-12-04 08:33:05,477 [INFO]   corsa 3: prova o altra settimana, la salto
+2026-12-04 08:33:05,477 [INFO] Corsa da ripubblicare: 2 (settimana 47/2026, 1 articoli)
+2026-12-04 08:33:05,481 [INFO] === Ripubblicazione: ig_schede ===
+2026-12-04 08:33:05,481 [INFO] === Ripubblicazione finita ===
+2026-12-04 08:33:05,493 [INFO]   corsa 3: la mail e' gia' partita, la salto
+2026-12-04 08:33:05,494 [INFO] Corsa da ripubblicare: 2 (settimana 47/2026, 1 articoli)
+2026-12-04 08:33:05,497 [INFO] Corsa da ripubblicare: 2 (settimana 47/2026, 1 articoli)
+2026-12-04 08:33:05,500 [INFO]   corsa 3: la mail e' gia' partita, la salto
+2026-12-04 08:33:05,503 [INFO] Instagram: Reel del podcast pronto (80 s, 0.0 MB)
+2026-12-04 08:33:05,504 [INFO] Instagram: Reel delle schede pronto (0.0 MB)
+2026-12-04 08:33:05,505 [INFO] Filtro NIV+EM (una chiamata) su 10 candidati -> max 5
+2026-12-04 08:33:05,505 [INFO]     [NIV] 10000000 — tema 10000000 (non-invasiva) — pertinente
+2026-12-04 08:33:05,505 [INFO]     [NIV] 10000001 — tema 10000001 (non-invasiva) — pertinente
+2026-12-04 08:33:05,505 [INFO]     [NIV] 10000002 — tema 10000002 (non-invasiva) — pertinente
+2026-12-04 08:33:05,505 [INFO]     [NIV] 10000003 — tema 10000003 (non-invasiva) — pertinente
+2026-12-04 08:33:05,505 [INFO]     [NIV] 10000004 — tema 10000004 (non-invasiva) — pertinente
+2026-12-04 08:33:05,505 [INFO]     [EM] 10000005 — tema 10000005 (non-invasiva) — pertinente
+2026-12-04 08:33:05,505 [INFO]     [EM] 10000006 — tema 10000006 (non-invasiva) — pertinente
+2026-12-04 08:33:05,505 [INFO]     [EM] 10000007 — tema 10000007 (non-invasiva) — pertinente
+2026-12-04 08:33:05,505 [INFO] Articoli NIV pertinenti: 5 (5 non invasiva, 0 collegata); sostitutivi EM: 0; riserva EM: 3
+2026-12-04 08:33:05,505 [INFO] Filtro NIV+EM (una chiamata) su 10 candidati -> max 5
+2026-12-04 08:33:05,505 [INFO]     [NIV] 10000000 — tema 10000000 (non-invasiva) — pertinente
+2026-12-04 08:33:05,506 [INFO]     [NIV] 10000001 — tema 10000001 (non-invasiva) — pertinente
+2026-12-04 08:33:05,506 [INFO]     [NIV] 10000002 — tema 10000002 (non-invasiva) — pertinente
+2026-12-04 08:33:05,506 [INFO]     [EM] 10000003 — tema 10000003 (non-invasiva) — pertinente
+2026-12-04 08:33:05,506 [INFO]     [EM] 10000004 — tema 10000004 (non-invasiva) — pertinente
+2026-12-04 08:33:05,506 [INFO]     [EM] 10000005 — tema 10000005 (non-invasiva) — pertinente
+2026-12-04 08:33:05,506 [INFO]     [EM] 10000006 — tema 10000006 (non-invasiva) — pertinente
+2026-12-04 08:33:05,506 [INFO]     [EM] 10000007 — tema 10000007 (non-invasiva) — pertinente
+2026-12-04 08:33:05,506 [INFO] Articoli NIV pertinenti: 3 (3 non invasiva, 0 collegata); sostitutivi EM: 2; riserva EM: 3
+2026-12-04 08:33:05,506 [INFO] Filtro NIV+EM (una chiamata) su 10 candidati -> max 5
+2026-12-04 08:33:05,506 [INFO]     [NIV] 10000000 — tema 10000000 (non-invasiva) — pertinente
+2026-12-04 08:33:05,506 [INFO]     [NIV] 10000001 — tema 10000001 (non-invasiva) — pertinente
+2026-12-04 08:33:05,506 [INFO]     [NIV] 10000002 — tema 10000002 (non-invasiva) — pertinente
+2026-12-04 08:33:05,506 [INFO]     [NIV] 10000003 — tema 10000003 (non-invasiva) — pertinente
+2026-12-04 08:33:05,506 [INFO]     [NIV] 10000004 — tema 10000004 (non-invasiva) — pertinente
+2026-12-04 08:33:05,506 [INFO] Articoli NIV pertinenti: 5 (5 non invasiva, 0 collegata); sostitutivi EM: 0; riserva EM: 0
+2026-12-04 08:33:05,507 [INFO] === NIV Weekly Digest - settimana 49/2026 ===
+2026-12-04 08:33:05,507 [WARNING] === MODALITA' DRY RUN ATTIVA: nessun invio ===
+2026-12-04 08:33:05,507 [INFO] Selezione finale: 5 articoli (5 NIV + 0 EM)
+2026-12-04 08:33:05,508 [WARNING] Ripescaggio: 2 articoli di medicina d'urgenza dalla riserva al posto degli esclusi (10000010, 10000011)
+2026-12-04 08:33:05,508 [INFO] === DRY RUN: nessun invio, né email né Telegram ===
+2026-12-04 08:33:05,508 [INFO] Anteprima HTML scritta in anteprima_digest.html
+2026-12-04 08:33:05,508 [INFO] --- SELEZIONE FINALE ---
+2026-12-04 08:33:05,508 [INFO]   01. [10000000] Respir Care (niv) - tipo n/d
+2026-12-04 08:33:05,508 [INFO]       NIV study 0
+2026-12-04 08:33:05,508 [INFO]       badge: nessuno
+2026-12-04 08:33:05,508 [INFO]       rilevanza: 
+2026-12-04 08:33:05,508 [INFO]       limite: 
+2026-12-04 08:33:05,508 [INFO]   02. [10000002] Respir Care (niv) - tipo n/d
+2026-12-04 08:33:05,508 [INFO]       NIV study 2
+2026-12-04 08:33:05,508 [INFO]       badge: nessuno
+2026-12-04 08:33:05,508 [INFO]       rilevanza: 
+2026-12-04 08:33:05,508 [INFO]       limite: 
+2026-12-04 08:33:05,508 [INFO]   03. [10000004] Respir Care (niv) - tipo n/d
+2026-12-04 08:33:05,508 [INFO]       NIV study 4
+2026-12-04 08:33:05,508 [INFO]       badge: nessuno
+2026-12-04 08:33:05,508 [INFO]       rilevanza: 
+2026-12-04 08:33:05,508 [INFO]       limite: 
+2026-12-04 08:33:05,508 [INFO]   04. [10000010] Respir Care (em) - tipo n/d
+2026-12-04 08:33:05,509 [INFO]       NIV study 10
+2026-12-04 08:33:05,509 [INFO]       badge: nessuno
+2026-12-04 08:33:05,509 [INFO]       rilevanza: 
+2026-12-04 08:33:05,509 [INFO]       limite: 
+2026-12-04 08:33:05,509 [INFO]   05. [10000011] Respir Care (em) - tipo n/d
+2026-12-04 08:33:05,509 [INFO]       NIV study 11
+2026-12-04 08:33:05,509 [INFO]       badge: nessuno
+2026-12-04 08:33:05,509 [INFO]       rilevanza: 
+2026-12-04 08:33:05,509 [INFO]       limite: 
+2026-12-04 08:33:05,509 [INFO] Podcast da allegare: nessuno (la mail partirebbe senza)
+2026-12-04 08:33:05,509 [INFO] === OK (dry run) ===
+2026-12-04 08:33:05,511 [INFO] === NIV Weekly Digest - settimana 49/2026 ===
+2026-12-04 08:33:05,511 [WARNING] === MODALITA' DRY RUN ATTIVA: nessun invio ===
+2026-12-04 08:33:05,511 [INFO] Selezione finale: 5 articoli (5 NIV + 0 EM)
+2026-12-04 08:33:05,511 [INFO] === DRY RUN: nessun invio, né email né Telegram ===
+2026-12-04 08:33:05,511 [INFO] Anteprima HTML scritta in anteprima_digest.html
+2026-12-04 08:33:05,511 [INFO] --- SELEZIONE FINALE ---
+2026-12-04 08:33:05,511 [INFO]   01. [10000000] Respir Care (niv) - tipo n/d
+2026-12-04 08:33:05,511 [INFO]       NIV study 0
+2026-12-04 08:33:05,511 [INFO]       badge: nessuno
+2026-12-04 08:33:05,511 [INFO]       rilevanza: 
+2026-12-04 08:33:05,511 [INFO]       limite: 
+2026-12-04 08:33:05,511 [INFO]   02. [10000001] Respir Care (niv) - tipo n/d
+2026-12-04 08:33:05,511 [INFO]       NIV study 1
+2026-12-04 08:33:05,511 [INFO]       badge: nessuno
+2026-12-04 08:33:05,512 [INFO]       rilevanza: 
+2026-12-04 08:33:05,512 [INFO]       limite: 
+2026-12-04 08:33:05,512 [INFO]   03. [10000002] Respir Care (niv) - tipo n/d
+2026-12-04 08:33:05,512 [INFO]       NIV study 2
+2026-12-04 08:33:05,512 [INFO]       badge: nessuno
+2026-12-04 08:33:05,512 [INFO]       rilevanza: 
+2026-12-04 08:33:05,512 [INFO]       limite: 
+2026-12-04 08:33:05,512 [INFO]   04. [10000003] Respir Care (niv) - tipo n/d
+2026-12-04 08:33:05,512 [INFO]       NIV study 3
+2026-12-04 08:33:05,512 [INFO]       badge: nessuno
+2026-12-04 08:33:05,512 [INFO]       rilevanza: 
+2026-12-04 08:33:05,512 [INFO]       limite: 
+2026-12-04 08:33:05,512 [INFO]   05. [10000004] Respir Care (niv) - tipo n/d
+2026-12-04 08:33:05,512 [INFO]       NIV study 4
+2026-12-04 08:33:05,512 [INFO]       badge: nessuno
+2026-12-04 08:33:05,512 [INFO]       rilevanza: 
+2026-12-04 08:33:05,512 [INFO]       limite: 
+2026-12-04 08:33:05,512 [INFO] Podcast da allegare: nessuno (la mail partirebbe senza)
+2026-12-04 08:33:05,512 [INFO] === OK (dry run) ===
+2026-12-04 08:33:05,514 [INFO] === NIV Weekly Digest - settimana 49/2026 ===
+2026-12-04 08:33:05,514 [WARNING] === MODALITA' DRY RUN ATTIVA: nessun invio ===
+2026-12-04 08:33:05,514 [INFO] Selezione finale: 5 articoli (5 NIV + 0 EM)
+2026-12-04 08:33:05,514 [WARNING] Ripescaggio: 2 articoli di medicina d'urgenza dalla riserva al posto degli esclusi (10000010, 10000011)
+2026-12-04 08:33:05,514 [INFO] === DRY RUN: nessun invio, né email né Telegram ===
+2026-12-04 08:33:05,514 [INFO] Anteprima HTML scritta in anteprima_digest.html
+2026-12-04 08:33:05,514 [INFO] --- SELEZIONE FINALE ---
+2026-12-04 08:33:05,514 [INFO]   01. [10000003] Respir Care (niv) - tipo n/d
+2026-12-04 08:33:05,514 [INFO]       NIV study 3
+2026-12-04 08:33:05,514 [INFO]       badge: nessuno
+2026-12-04 08:33:05,514 [INFO]       rilevanza: 
+2026-12-04 08:33:05,514 [INFO]       limite: 
+2026-12-04 08:33:05,514 [INFO]   02. [10000004] Respir Care (niv) - tipo n/d
+2026-12-04 08:33:05,514 [INFO]       NIV study 4
+2026-12-04 08:33:05,515 [INFO]       badge: nessuno
+2026-12-04 08:33:05,515 [INFO]       rilevanza: 
+2026-12-04 08:33:05,515 [INFO]       limite: 
+2026-12-04 08:33:05,515 [INFO]   03. [10000011] Respir Care (em) - tipo n/d
+2026-12-04 08:33:05,515 [INFO]       NIV study 11
+2026-12-04 08:33:05,515 [INFO]       badge: nessuno
+2026-12-04 08:33:05,515 [INFO]       rilevanza: 
+2026-12-04 08:33:05,515 [INFO]       limite: 
+2026-12-04 08:33:05,515 [INFO] Podcast da allegare: nessuno (la mail partirebbe senza)
+2026-12-04 08:33:05,515 [INFO] === OK (dry run) ===
+2026-12-04 08:33:05,517 [INFO] === NIV Weekly Digest - settimana 49/2026 ===
+2026-12-04 08:33:05,517 [WARNING] === MODALITA' DRY RUN ATTIVA: nessun invio ===
+2026-12-04 08:33:05,517 [INFO] Selezione finale: 5 articoli (5 NIV + 0 EM)
+2026-12-04 08:33:05,517 [WARNING] Ripescaggio: 1 articoli di medicina d'urgenza dalla riserva al posto degli esclusi (10000010)
+2026-12-04 08:33:05,517 [WARNING] Ripescaggio: 1 articoli di medicina d'urgenza dalla riserva al posto degli esclusi (10000011)
+2026-12-04 08:33:05,517 [INFO] === DRY RUN: nessun invio, né email né Telegram ===
+2026-12-04 08:33:05,517 [INFO] Anteprima HTML scritta in anteprima_digest.html
+2026-12-04 08:33:05,517 [INFO] --- SELEZIONE FINALE ---
+2026-12-04 08:33:05,517 [INFO]   01. [10000000] Respir Care (niv) - tipo n/d
+2026-12-04 08:33:05,517 [INFO]       NIV study 0
+2026-12-04 08:33:05,517 [INFO]       badge: nessuno
+2026-12-04 08:33:05,517 [INFO]       rilevanza: 
+2026-12-04 08:33:05,517 [INFO]       limite: 
+2026-12-04 08:33:05,517 [INFO]   02. [10000002] Respir Care (niv) - tipo n/d
+2026-12-04 08:33:05,517 [INFO]       NIV study 2
+2026-12-04 08:33:05,518 [INFO]       badge: nessuno
+2026-12-04 08:33:05,518 [INFO]       rilevanza: 
+2026-12-04 08:33:05,518 [INFO]       limite: 
+2026-12-04 08:33:05,518 [INFO]   03. [10000003] Respir Care (niv) - tipo n/d
+2026-12-04 08:33:05,518 [INFO]       NIV study 3
+2026-12-04 08:33:05,518 [INFO]       badge: nessuno
+2026-12-04 08:33:05,518 [INFO]       rilevanza: 
+2026-12-04 08:33:05,518 [INFO]       limite: 
+2026-12-04 08:33:05,518 [INFO]   04. [10000004] Respir Care (niv) - tipo n/d
+2026-12-04 08:33:05,518 [INFO]       NIV study 4
+2026-12-04 08:33:05,518 [INFO]       badge: nessuno
+2026-12-04 08:33:05,518 [INFO]       rilevanza: 
+2026-12-04 08:33:05,518 [INFO]       limite: 
+2026-12-04 08:33:05,518 [INFO]   05. [10000011] Respir Care (em) - tipo n/d
+2026-12-04 08:33:05,518 [INFO]       NIV study 11
+2026-12-04 08:33:05,518 [INFO]       badge: nessuno
+2026-12-04 08:33:05,518 [INFO]       rilevanza: 
+2026-12-04 08:33:05,518 [INFO]       limite: 
+2026-12-04 08:33:05,518 [INFO] Podcast da allegare: nessuno (la mail partirebbe senza)
+2026-12-04 08:33:05,518 [INFO] === OK (dry run) ===
+2026-12-04 08:33:07,998 [INFO] Instagram: prima immagine con la pagina di iscrizione (235 KB)
+2026-12-04 08:33:08,685 [INFO] Instagram (prova a vuoto): 4 diapositive e didascalia in /tmp/tmp30s2_gb7/instagram/
+2026-12-04 08:33:11,408 [INFO] Instagram: prima immagine con la pagina di iscrizione (235 KB)
+2026-12-04 08:33:12,154 [INFO] Instagram (prova a vuoto): 4 diapositive e didascalia in /tmp/tmp30s2_gb7/instagram/
+2026-12-04 08:33:12,700 [INFO] Instagram: non configurato (IG_USER_ID / FB_PAGE_ID / IG_PAGE_TOKEN) - salto
+2026-12-04 08:33:12,701 [INFO] Telegram: podcast inviato (mp4, 0.0 MB)
+2026-12-04 08:33:12,701 [INFO] Telegram: podcast inviato (mp4, 0.0 MB)
+2026-12-04 08:33:12,701 [WARNING] Telegram: TELEGRAM_BOT_TOKEN o TELEGRAM_CHAT_ID mancanti - podcast non inviato
+2026-12-04 08:33:12,702 [WARNING] Telegram: podcast mp4 non inviato (HTTP 413 Request Entity Too Large)
+2026-12-04 08:33:12,702 [INFO] Telegram: podcast inviato (mp3, 0.0 MB)
+2026-12-04 08:33:12,713 [INFO] X: post pubblicato -> T1
+2026-12-04 08:33:12,715 [ERROR] X: post non pubblicato (HTTP 402: CreditsDepleted)
+2026-12-04 08:33:12,722 [INFO] X: post pubblicato -> T1
+2026-12-04 08:33:12,728 [ERROR] X: post non pubblicato (X ha rifiutato il video: {'code': 1})
+2026-12-04 08:33:12,730 [INFO] X (prova a vuoto): post con il Reel, testo in /tmp/tmpulif67lh/testo-x.txt
+2026-12-04 08:33:12,730 [INFO] X: chiavi mancanti (X_API_KEY, X_API_SECRET, X_ACCESS_TOKEN, X_ACCESS_SECRET) - non pubblico
+2026-12-04 08:33:12,731 [ERROR] X: post non pubblicato (boom)
+2026-12-04 08:33:12,732 [INFO] YouTube (prova a vuoto): schede, stesso video di Instagram; titolo e descrizione in /tmp/tmpi1ps46ix/
+2026-12-04 08:33:12,735 [INFO] YouTube: video pubblicato -> https://youtu.be/VID1 (0.0 MB)
+2026-12-04 08:33:12,741 [INFO] YouTube: YT_CLIENT_ID / YT_CLIENT_SECRET / YT_REFRESH_TOKEN mancanti - non pubblico
+2026-12-04 08:38:43,574 [WARNING] Archivio non scritto: [Errno 2] No such file or directory: '/proc/vietato'
+2026-12-04 08:38:43,574 [INFO] Archivio scritto in /tmp/tmpzzqgsyxd/digest-s07-2026.json
+2026-12-04 08:38:43,578 [INFO] Avviso inviato
+2026-12-04 08:38:43,579 [INFO] Avviso inviato
+2026-12-04 08:38:43,580 [WARNING] Avviso non inviato: rete
+2026-12-04 08:38:43,581 [INFO] Avviso inviato
+2026-12-04 08:38:43,581 [WARNING] Avviso non inviato: mancano GMAIL_USER / AVVISI_EMAIL
+2026-12-04 08:38:43,582 [INFO] Nessun problema: nessun avviso
+2026-12-04 08:38:43,584 [INFO] Prova (dry_run / solo_*): nessun avviso
+2026-12-04 08:38:43,584 [INFO] Prova (dry_run / solo_*): nessun avviso
+2026-12-04 08:38:43,584 [INFO] Prova (dry_run / solo_*): nessun avviso
+2026-12-04 08:38:43,589 [WARNING] Instagram: prima immagine non generata (disco)
+2026-12-04 08:38:43,589 [WARNING] Instagram: pagina di iscrizione '/tmp/tmpev82p99a/non-esiste.html' non trovata - niente prima immagine
+2026-12-04 08:38:45,053 [INFO] Instagram: prima immagine con la pagina di iscrizione (96 KB)
+2026-12-04 08:38:45,065 [WARNING] corsi.json non leggibile, nessun avviso corsi: Expecting property name enclosed in double quotes: line 1 column 3 (char 2)
+2026-12-04 08:38:45,066 [INFO] 3 corsi in programma: ne annuncio i primi 2
+2026-12-04 08:38:45,067 [WARNING] voce 1 ignorata: servono 'titolo' e 'data_inizio' (AAAA-MM-GG)
+2026-12-04 08:38:45,067 [WARNING] voce 2 ignorata: servono 'titolo' e 'data_inizio' (AAAA-MM-GG)
+2026-12-04 08:38:45,070 [INFO] Corso 'Corso POCUS': non in questa settimana (ogni 2 settimane)
+2026-12-04 08:38:45,070 [INFO] Corso 'Corso POCUS': non in questa settimana (ogni 2 settimane)
+2026-12-04 08:38:45,071 [INFO] Corso 'Corso POCUS': non in questa settimana (ogni 2 settimane)
+2026-12-04 08:38:45,071 [INFO] Corso 'Corso POCUS': non in questa settimana (ogni 2 settimane)
+2026-12-04 08:38:45,073 [INFO] Corso 'Corso POCUS': non in questa settimana (ogni 2 settimane)
+2026-12-04 08:38:45,073 [WARNING] voce 1 (Corso POCUS): 'ogni_settimane' deve essere un numero da 1 a 8; uso 1 (ogni settimana)
+2026-12-04 08:38:45,079 [WARNING] immagine 'locandine/corso uno.png' ignorata (file 'locandine/corso uno.png' troppo grande (0 KB, massimo 0 KB)): l'avviso esce senza locandina
+2026-12-04 08:38:45,079 [WARNING] immagine 'locandine/non_esiste.png' ignorata (file 'locandine/non_esiste.png' non trovato nel repo): l'avviso esce senza locandina
+2026-12-04 08:38:45,079 [WARNING] immagine '../segreto.png' ignorata (deve essere un percorso nel repo (es. locandine/corso.jpg; formati jpg, png, gif) o un URL https): l'avviso esce senza locandina
+2026-12-04 08:38:45,083 [WARNING] immagine '/etc/passwd.png' ignorata (deve essere un percorso nel repo (es. locandine/corso.jpg; formati jpg, png, gif) o un URL https): l'avviso esce senza locandina
+2026-12-04 08:38:45,083 [WARNING] immagine 'locandine/corso uno.exe' ignorata (deve essere un percorso nel repo (es. locandine/corso.jpg; formati jpg, png, gif) o un URL https): l'avviso esce senza locandina
+2026-12-04 08:38:45,084 [WARNING] immagine 'javascript:alert(1)' ignorata (deve essere un percorso nel repo (es. locandine/corso.jpg; formati jpg, png, gif) o un URL https): l'avviso esce senza locandina
+2026-12-04 08:38:45,084 [WARNING] immagine 'ftp://a/b.png' ignorata (file 'ftp://a/b.png' non trovato nel repo): l'avviso esce senza locandina
+2026-12-04 08:38:45,090 [INFO] Telegram: inviati 4/4 messaggi al canale
+2026-12-04 08:38:45,094 [INFO] Telegram: inviati 3/3 messaggi al canale
+2026-12-04 08:38:45,097 [INFO] Email (prova a vuoto): anteprima in anteprima_digest.html, podcast podcast-s49-2026.mp4
+2026-12-04 08:38:45,099 [INFO] Email: rimando la newsletter della settimana 49/2026 a 2 destinatari
+2026-12-04 08:38:45,099 [INFO] === Email: OK ===
+2026-12-04 08:38:45,100 [INFO] Email: rimando la newsletter della settimana 49/2026 a 2 destinatari
+2026-12-04 08:38:45,101 [WARNING] Invio con il podcast fallito: riprovo senza allegato
+2026-12-04 08:38:45,101 [INFO] === Email: FALLITO ===
+2026-12-04 08:38:45,102 [INFO] Email: rimando la newsletter della settimana 49/2026 a 2 destinatari
+2026-12-04 08:38:45,102 [INFO] === Email: OK ===
+2026-12-04 08:38:45,114 [INFO] === Ripubblicazione: email ===
+2026-12-04 08:38:45,114 [ERROR] Email: non rimandata (boom)
+2026-12-04 08:38:45,115 [INFO] === Ripubblicazione finita ===
+2026-12-04 08:38:45,118 [INFO] === Ripubblicazione: email ===
+2026-12-04 08:38:45,119 [INFO] === Ripubblicazione finita ===
+2026-12-04 08:38:45,123 [INFO] === Ripubblicazione: email ===
+2026-12-04 08:38:45,123 [INFO] === Ripubblicazione finita ===
+2026-12-04 08:38:45,127 [INFO] Instagram: pubblicato (3 diapositive) -> POST1
+2026-12-04 08:38:45,128 [ERROR] Instagram: pubblicazione fallita (HTTP 400: token scaduto)
+2026-12-04 08:38:45,130 [INFO] Instagram: pubblicato (10 diapositive) -> POST1
+2026-12-04 08:38:45,131 [ERROR] Instagram: pubblicazione fallita (Instagram ha rifiutato il contenuto (ERROR))
+2026-12-04 08:38:45,132 [INFO] Instagram: pubblicato (1 diapositive) -> POST1
+2026-12-04 08:38:45,847 [INFO] Instagram: niente da pubblicare
+2026-12-04 08:38:46,428 [INFO] Instagram (prova a vuoto): 1 diapositive e didascalia in /tmp/tmp9kfy6io_/ig/
+2026-12-04 08:38:46,431 [WARNING] Instagram: IG_USER_ID, FB_PAGE_ID o token (IG_PAGE_TOKEN / FB_PAGE_TOKEN) mancanti - non pubblico
+2026-12-04 08:38:46,436 [ERROR] Instagram: Reel non pubblicato (creazione del contenitore: HTTP 400: token scaduto)
+2026-12-04 08:38:46,437 [INFO] Instagram: Reel pubblicato -> REEL1
+2026-12-04 08:38:46,438 [WARNING] Instagram: stato del contenitore CONT: {'status_code': 'ERROR'}
+2026-12-04 08:38:46,438 [WARNING] Instagram: Reel, elaborazione non riuscita (Instagram ha rifiutato il contenuto (ERROR)) - tentativo 1, riprovo tra 30 s
+2026-12-04 08:38:46,438 [WARNING] Instagram: stato del contenitore CONT: {'status_code': 'ERROR'}
+2026-12-04 08:38:46,438 [WARNING] Instagram: Reel, elaborazione non riuscita (Instagram ha rifiutato il contenuto (ERROR)) - tentativo 2, riprovo tra 90 s
+2026-12-04 08:38:46,438 [WARNING] Instagram: stato del contenitore CONT: {'status_code': 'ERROR'}
+2026-12-04 08:38:46,438 [ERROR] Instagram: Reel non pubblicato (elaborazione: Instagram ha rifiutato il contenuto (ERROR))
+2026-12-04 08:38:51,915 [INFO] Instagram: Reel delle schede pronto (0.1 MB)
+2026-12-04 08:38:51,916 [ERROR] Instagram: Reel delle schede non creato (boom)
+2026-12-04 08:38:52,446 [INFO] Instagram (prova a vuoto): 1 diapositive e didascalia in /tmp/tmpqqzy4778/ig/
+2026-12-04 08:38:55,499 [INFO] Instagram (prova a vuoto): Reel delle schede 0.1 MB in /tmp/tmpqqzy4778/ig/reel-schede.mp4
+2026-12-04 08:38:58,935 [INFO] Instagram: Reel delle schede pronto (0.1 MB)
+2026-12-04 08:39:02,247 [INFO] Instagram (prova a vuoto): Reel del podcast 6 s, 0.1 MB in /tmp/tmpk4vtceq9/ig/reel-podcast.mp4
+2026-12-04 08:39:02,257 [INFO] Instagram: nessun video del podcast, niente Reel dell'estratto
+2026-12-04 08:39:02,257 [INFO] Instagram: nessun video del podcast, niente Reel dell'estratto
+2026-12-04 08:39:02,815 [ERROR] Instagram: pubblicazione fallita (HTTP 500)
+2026-12-04 08:39:02,816 [WARNING] Instagram: contenuto non ancora pronto - tentativo 1, riprovo tra 20 s
+2026-12-04 08:39:02,816 [WARNING] Instagram: contenuto non ancora pronto - tentativo 2, riprovo tra 20 s
+2026-12-04 08:39:02,816 [INFO] Instagram: pubblicato (2 diapositive) -> POST
+2026-12-04 08:39:02,817 [INFO] Instagram: riprovo il Reel prendendo il video da Facebook
+2026-12-04 08:39:02,817 [INFO] Instagram: Reel pubblicato -> POST
+2026-12-04 08:39:02,818 [WARNING] Instagram: contenuto non ancora pronto - tentativo 1, riprovo tra 20 s
+2026-12-04 08:39:02,818 [WARNING] Instagram: contenuto non ancora pronto - tentativo 2, riprovo tra 20 s
+2026-12-04 08:39:02,818 [WARNING] Instagram: contenuto non ancora pronto - tentativo 3, riprovo tra 20 s
+2026-12-04 08:39:02,818 [ERROR] Instagram: pubblicazione fallita (HTTP 400: {"error":{"message":"Media ID is not available","code":9007,"error_subcode":2207027}})
+2026-12-04 08:39:02,818 [ERROR] Instagram: Reel non pubblicato (caricamento del video: HTTP 400: token scaduto)
+2026-12-04 08:39:02,818 [WARNING] Instagram: stato del contenitore C1: {'status_code': 'FINISHED'}
+2026-12-04 08:39:02,818 [WARNING] Instagram: Reel, caricamento del video non riuscita (HTTP 400: ProcessingFailedError) - tentativo 1, riprovo tra 30 s
+2026-12-04 08:39:02,819 [WARNING] Instagram: stato del contenitore C2: {'status_code': 'FINISHED'}
+2026-12-04 08:39:02,819 [WARNING] Instagram: Reel, caricamento del video non riuscita (HTTP 400: ProcessingFailedError) - tentativo 2, riprovo tra 90 s
+2026-12-04 08:39:02,819 [INFO] Instagram: Reel pubblicato -> REEL
+2026-12-04 08:39:02,819 [WARNING] Instagram: stato del contenitore C1: {'status_code': 'FINISHED'}
+2026-12-04 08:39:02,819 [WARNING] Instagram: Reel, caricamento del video non riuscita (HTTP 400: {"type":"ProcessingFailedError","message":"Request processing failed"}) - tentativo 1, riprovo tra 30 s
+2026-12-04 08:39:02,819 [INFO] Instagram: Reel pubblicato -> REEL
+2026-12-04 08:39:02,820 [ERROR] Instagram: Reel non pubblicato (pubblicazione: HTTP 500)
+2026-12-04 08:39:02,820 [WARNING] Instagram: stato del contenitore C1: {'status_code': 'FINISHED'}
+2026-12-04 08:39:02,820 [WARNING] Instagram: Reel, caricamento del video non riuscita (HTTP 400: ProcessingFailedError) - tentativo 1, riprovo tra 30 s
+2026-12-04 08:39:02,821 [WARNING] Instagram: stato del contenitore C2: {'status_code': 'FINISHED'}
+2026-12-04 08:39:02,821 [WARNING] Instagram: Reel, caricamento del video non riuscita (HTTP 400: ProcessingFailedError) - tentativo 2, riprovo tra 90 s
+2026-12-04 08:39:02,821 [WARNING] Instagram: stato del contenitore C3: {'status_code': 'FINISHED'}
+2026-12-04 08:39:02,821 [ERROR] Instagram: Reel non pubblicato (caricamento del video: HTTP 400: ProcessingFailedError)
+2026-12-04 08:40:00,387 [INFO] LinkedIn (prova a vuoto): podcast completo; titolo e testo in /tmp/tmpudcmsjmm/
+2026-12-04 08:40:00,391 [INFO] LinkedIn: LINKEDIN_TOKEN / LINKEDIN_AUTORE mancanti - non pubblico
+2026-12-04 08:40:00,394 [INFO] LinkedIn: video pubblicato -> urn:li:share:9 (0.0 MB)
+2026-12-04 08:40:00,880 [WARNING] JSON non valido (Expecting ',' delimiter, posizione 35 di 213): ...'[{"pmid": "1", "sintesi": "Soglie "adattive" in 300 pazienti.", "rilevanza": "ok", "limite": "ok", "tipo": "conferma"},\n {"pmid": "2", "sintesi": "Normale.", "rilevanza": "ok", "limite"'...
+2026-12-04 08:40:00,881 [WARNING]     recuperati 2 oggetti dalla risposta non valida
+2026-12-04 08:40:00,882 [INFO] Filtro NIV+EM (una chiamata) su 8 candidati -> max 5
+2026-12-04 08:40:00,882 [ERROR] Filtro NIV+EM fallito (API non disponibile)
+2026-12-04 08:40:00,882 [ERROR] Filtro non eseguito: nessun articolo selezionato, invio da annullare
+2026-12-04 08:40:00,883 [INFO] Filtro NIV+EM (una chiamata) su 8 candidati -> max 5
+2026-12-04 08:40:00,883 [INFO]     [NIV] 10000000 — tema 10000000 (non-invasiva) — pertinente
+2026-12-04 08:40:00,883 [INFO] Articoli NIV pertinenti: 1 (1 non invasiva, 0 collegata); sostitutivi EM: 0; riserva EM: 0
+2026-12-04 08:40:00,884 [INFO] Filtro NIV+EM (una chiamata) su 8 candidati -> max 5
+2026-12-04 08:40:00,884 [WARNING]     [NIV] PMID non tra i candidati, ignorato: '99999999'
+2026-12-04 08:40:00,884 [INFO] Articoli NIV pertinenti: 0 (0 non invasiva, 0 collegata); sostitutivi EM: 0; riserva EM: 0
+2026-12-04 08:40:00,884 [WARNING] Nessun articolo validato dai filtri NIV/EM
+2026-12-04 08:40:00,884 [INFO] Filtro NIV stretto su 8 candidati -> max 5
+2026-12-04 08:40:00,884 [INFO]     [NIV] 10000000 — tema 10000000 (non-invasiva) — pertinente
+2026-12-04 08:40:00,884 [INFO] Articoli NIV pertinenti: 1 (1 non invasiva, 0 collegata)
+2026-12-04 08:40:00,885 [INFO] Filtro NIV+EM (una chiamata) su 8 candidati -> max 5
+2026-12-04 08:40:00,885 [INFO]     [NIV] 10000000 — tema 10000000 (non-invasiva) — pertinente
+2026-12-04 08:40:00,885 [INFO]     [NIV] 10000001 — tema 10000001 (non-invasiva) — pertinente
+2026-12-04 08:40:00,885 [INFO]     [NIV] 10000002 — tema 10000002 (non-invasiva) — pertinente
+2026-12-04 08:40:00,885 [INFO]     [NIV] 10000003 — tema 10000003 (non-invasiva) — pertinente
+2026-12-04 08:40:00,885 [INFO]     [EM] 10000004 — tema 10000004 (non-invasiva) — pertinente
+2026-12-04 08:40:00,885 [INFO]     [EM] 10000005 — tema 10000005 (non-invasiva) — pertinente
+2026-12-04 08:40:00,885 [INFO]     [EM] 10000006 — tema 10000006 (non-invasiva) — pertinente
+2026-12-04 08:40:00,885 [INFO]     [EM] 10000007 — tema 10000007 (non-invasiva) — pertinente
+2026-12-04 08:40:00,885 [INFO] Articoli NIV pertinenti: 4 (4 non invasiva, 0 collegata); sostitutivi EM: 1; riserva EM: 3
+2026-12-04 08:40:00,886 [INFO] Filtro NIV+EM (una chiamata) su 8 candidati -> max 5
+2026-12-04 08:40:00,886 [INFO]     [NIV] 10000000 — tema 10000000 (non-invasiva) — pertinente
+2026-12-04 08:40:00,886 [INFO]     [EM] 10000001 — tema 10000001 (non-invasiva) — pertinente
+2026-12-04 08:40:00,886 [INFO] Articoli NIV pertinenti: 1 (1 non invasiva, 0 collegata); sostitutivi EM: 1; riserva EM: 0
+2026-12-04 08:40:00,886 [INFO] Filtro NIV+EM (una chiamata) su 8 candidati -> max 5
+2026-12-04 08:40:00,886 [INFO]     [NIV] 10000000 — tema 10000000 (collegata) — pertinente
+2026-12-04 08:40:00,886 [INFO]     [NIV] 10000001 — tema 10000001 (collegata) — pertinente
+2026-12-04 08:40:00,887 [INFO]     [NIV] 10000002 in riserva: già 2 articoli di ventilazione invasiva collegata
+2026-12-04 08:40:00,887 [INFO]     [NIV] 10000003 in riserva: già 2 articoli di ventilazione invasiva collegata
+2026-12-04 08:40:00,887 [INFO] Articoli NIV pertinenti: 2 (0 non invasiva, 2 collegata); sostitutivi EM: 0; riserva EM: 0
+2026-12-04 08:40:00,887 [INFO] Filtro NIV+EM (una chiamata) su 8 candidati -> max 5
+2026-12-04 08:40:00,887 [INFO]     [NIV] 10000000 — tema 10000000 (non-invasiva) — pertinente
+2026-12-04 08:40:00,887 [INFO]     [EM] 10000001 — tema 10000001 (non-invasiva) — pertinente
+2026-12-04 08:40:00,887 [INFO] Articoli NIV pertinenti: 1 (1 non invasiva, 0 collegata); sostitutivi EM: 1; riserva EM: 0
+2026-12-04 08:40:00,887 [INFO] Filtro NIV+EM (una chiamata) su 8 candidati -> max 5
+2026-12-04 08:40:00,888 [INFO] Articoli NIV pertinenti: 0 (0 non invasiva, 0 collegata); sostitutivi EM: 0; riserva EM: 0
+2026-12-04 08:40:00,888 [WARNING] Nessun articolo validato dai filtri NIV/EM
+2026-12-04 08:40:00,888 [INFO] Sintesi gruppo 'misto': 2 articoli in una chiamata
+2026-12-04 08:40:00,888 [INFO] Sintesi gruppo 'niv': 1 articoli in una chiamata
+2026-12-04 08:40:00,898 [WARNING] Podcast: il video e' ancora in elaborazione su Facebook (stato 'processing'): non verificato
+2026-12-04 08:40:00,905 [WARNING] Podcast: durata del video su Facebook non leggibile (rete)
+2026-12-04 08:40:00,910 [INFO] Podcast: video su Facebook controllato (144 s su 144 s)
+2026-12-04 08:40:00,910 [WARNING] Podcast: durata del video su Facebook non leggibile (rete)
+2026-12-04 08:40:00,916 [WARNING] Podcast mp4 non allegabile: 0.0 MB, massimo 0.001
+2026-12-04 08:40:00,917 [WARNING] Podcast mp3 non allegabile: 0.0 MB, massimo 0.001
+2026-12-04 08:40:00,920 [WARNING] Podcast non allegato (/non/esiste.mp4): [Errno 2] No such file or directory: '/non/esiste.mp4'
+2026-12-04 08:40:00,921 [INFO] Email inviata a 1 destinatari (Bcc)
+2026-12-04 08:40:00,922 [INFO] Email inviata a 1 destinatari (Bcc)
+2026-12-04 08:40:00,924 [INFO] Email inviata a 1 destinatari (Bcc), podcast podcast-s46-2026.mp4 allegato
+2026-12-04 08:40:00,930 [INFO] === NIV Weekly Digest - settimana 49/2026 ===
+2026-12-04 08:40:00,930 [WARNING] === MODALITA' SOLO PODCAST: la mail col podcast va solo a AVVISI_EMAIL, niente iscritti, Telegram o social ===
+2026-12-04 08:40:00,930 [INFO] Selezione finale: 1 articoli (1 NIV + 0 EM)
+2026-12-04 08:40:00,930 [INFO] Archivio scritto in archivio/digest-s49-2026.json
+2026-12-04 08:40:00,931 [INFO] === Solo podcast: mail di prova inviata ===
+2026-12-04 08:40:00,932 [INFO] === NIV Weekly Digest - settimana 49/2026 ===
+2026-12-04 08:40:00,933 [WARNING] === MODALITA' SOLO PODCAST: la mail col podcast va solo a AVVISI_EMAIL, niente iscritti, Telegram o social ===
+2026-12-04 08:40:00,933 [INFO] Selezione finale: 1 articoli (1 NIV + 0 EM)
+2026-12-04 08:40:00,933 [INFO] Archivio scritto in archivio/digest-s49-2026.json
+2026-12-04 08:40:00,933 [ERROR] Solo podcast: podcast non generato (vedi le righe 'Podcast' e 'Gemini')
+2026-12-04 08:40:00,935 [INFO] === NIV Weekly Digest - settimana 49/2026 ===
+2026-12-04 08:40:00,935 [WARNING] === MODALITA' SOLO PODCAST: la mail col podcast va solo a GMAIL_USER, niente iscritti, Telegram o social ===
+2026-12-04 08:40:00,935 [INFO] Selezione finale: 1 articoli (1 NIV + 0 EM)
+2026-12-04 08:40:00,935 [INFO] Archivio scritto in archivio/digest-s49-2026.json
+2026-12-04 08:40:00,936 [INFO] === Solo podcast: mail di prova inviata ===
+2026-12-04 08:40:00,944 [INFO] Facebook (prova a vuoto): Reel schede, stesso video di Instagram; descrizione in /tmp/tmp9rxn89gx/
+2026-12-04 08:40:00,945 [WARNING] Facebook: FB_PAGE_ID o FB_PAGE_TOKEN mancanti - Reel non pubblicato
+2026-12-04 08:40:00,947 [WARNING] Facebook: Reel ancora in elaborazione dopo 0 s (stato ''): controllare sulla Pagina
+2026-12-04 08:40:00,949 [INFO] Facebook: Reel pubblicato -> V1
+2026-12-04 08:40:00,949 [ERROR] Facebook: Reel non pubblicato (HTTP 400)
+2026-12-04 08:40:00,951 [WARNING] Facebook: Reel ancora in elaborazione dopo 300 s (stato ''): controllare sulla Pagina
+2026-12-04 08:40:00,951 [INFO] Facebook: Reel pubblicato -> V
+2026-12-04 08:40:00,955 [INFO] Facebook: Reel pubblicato -> V1
+2026-12-04 08:40:00,956 [ERROR] Facebook: Reel non pubblicato (Facebook ha rifiutato il video (stato error) )
+2026-12-04 08:40:00,957 [WARNING] Facebook: Reel di 91 s fuori dai limiti (3-90 s) - non pubblicato
+2026-12-04 08:40:00,959 [WARNING] Facebook: Reel di 2 s fuori dai limiti (3-90 s) - non pubblicato
+2026-12-04 08:40:00,964 [INFO] Instagram: riprovo il Reel facendo scaricare il video da un indirizzo pubblico (GitHub)
+2026-12-04 08:40:00,967 [INFO] Instagram: riprovo il Reel facendo scaricare il video da un indirizzo pubblico (GitHub)
+2026-12-04 08:40:00,970 [ERROR] Instagram: Reel non pubblicato (video su GitHub: HTTP 403: Resource not accessible)
+2026-12-04 08:40:00,977 [INFO]   Gemini m: 3 blocchi
+2026-12-04 08:40:01,001 [INFO]   Gemini m: 3 blocchi
+2026-12-04 08:40:01,003 [INFO]   Gemini m: 3 blocchi
+2026-12-04 08:40:01,053 [INFO]   Gemini m: 3 blocchi
+2026-12-04 08:40:01,059 [INFO]   corsa 3: prova o altra settimana, la salto
+2026-12-04 08:40:01,061 [INFO] Corsa da ripubblicare: 2 (settimana 47/2026, 1 articoli)
+2026-12-04 08:40:01,064 [INFO] === Ripubblicazione: ig_schede ===
+2026-12-04 08:40:01,065 [INFO] === Ripubblicazione finita ===
+2026-12-04 08:40:01,080 [INFO]   corsa 3: la mail e' gia' partita, la salto
+2026-12-04 08:40:01,081 [INFO] Corsa da ripubblicare: 2 (settimana 47/2026, 1 articoli)
+2026-12-04 08:40:01,085 [INFO] Corsa da ripubblicare: 2 (settimana 47/2026, 1 articoli)
+2026-12-04 08:40:01,090 [INFO]   corsa 3: la mail e' gia' partita, la salto
+2026-12-04 08:40:01,094 [INFO] Instagram: Reel del podcast pronto (80 s, 0.0 MB)
+2026-12-04 08:40:01,096 [INFO] Instagram: Reel delle schede pronto (0.0 MB)
+2026-12-04 08:40:01,097 [INFO] Filtro NIV+EM (una chiamata) su 10 candidati -> max 5
+2026-12-04 08:40:01,097 [INFO]     [NIV] 10000000 — tema 10000000 (non-invasiva) — pertinente
+2026-12-04 08:40:01,097 [INFO]     [NIV] 10000001 — tema 10000001 (non-invasiva) — pertinente
+2026-12-04 08:40:01,097 [INFO]     [NIV] 10000002 — tema 10000002 (non-invasiva) — pertinente
+2026-12-04 08:40:01,097 [INFO]     [NIV] 10000003 — tema 10000003 (non-invasiva) — pertinente
+2026-12-04 08:40:01,097 [INFO]     [NIV] 10000004 — tema 10000004 (non-invasiva) — pertinente
+2026-12-04 08:40:01,097 [INFO]     [EM] 10000005 — tema 10000005 (non-invasiva) — pertinente
+2026-12-04 08:40:01,097 [INFO]     [EM] 10000006 — tema 10000006 (non-invasiva) — pertinente
+2026-12-04 08:40:01,097 [INFO]     [EM] 10000007 — tema 10000007 (non-invasiva) — pertinente
+2026-12-04 08:40:01,097 [INFO] Articoli NIV pertinenti: 5 (5 non invasiva, 0 collegata); sostitutivi EM: 0; riserva EM: 3
+2026-12-04 08:40:01,098 [INFO] Filtro NIV+EM (una chiamata) su 10 candidati -> max 5
+2026-12-04 08:40:01,098 [INFO]     [NIV] 10000000 — tema 10000000 (non-invasiva) — pertinente
+2026-12-04 08:40:01,098 [INFO]     [NIV] 10000001 — tema 10000001 (non-invasiva) — pertinente
+2026-12-04 08:40:01,098 [INFO]     [NIV] 10000002 — tema 10000002 (non-invasiva) — pertinente
+2026-12-04 08:40:01,098 [INFO]     [EM] 10000003 — tema 10000003 (non-invasiva) — pertinente
+2026-12-04 08:40:01,098 [INFO]     [EM] 10000004 — tema 10000004 (non-invasiva) — pertinente
+2026-12-04 08:40:01,098 [INFO]     [EM] 10000005 — tema 10000005 (non-invasiva) — pertinente
+2026-12-04 08:40:01,098 [INFO]     [EM] 10000006 — tema 10000006 (non-invasiva) — pertinente
+2026-12-04 08:40:01,099 [INFO]     [EM] 10000007 — tema 10000007 (non-invasiva) — pertinente
+2026-12-04 08:40:01,099 [INFO] Articoli NIV pertinenti: 3 (3 non invasiva, 0 collegata); sostitutivi EM: 2; riserva EM: 3
+2026-12-04 08:40:01,099 [INFO] Filtro NIV+EM (una chiamata) su 10 candidati -> max 5
+2026-12-04 08:40:01,099 [INFO]     [NIV] 10000000 — tema 10000000 (non-invasiva) — pertinente
+2026-12-04 08:40:01,099 [INFO]     [NIV] 10000001 — tema 10000001 (non-invasiva) — pertinente
+2026-12-04 08:40:01,099 [INFO]     [NIV] 10000002 — tema 10000002 (non-invasiva) — pertinente
+2026-12-04 08:40:01,099 [INFO]     [NIV] 10000003 — tema 10000003 (non-invasiva) — pertinente
+2026-12-04 08:40:01,099 [INFO]     [NIV] 10000004 — tema 10000004 (non-invasiva) — pertinente
+2026-12-04 08:40:01,100 [INFO] Articoli NIV pertinenti: 5 (5 non invasiva, 0 collegata); sostitutivi EM: 0; riserva EM: 0
+2026-12-04 08:40:01,101 [INFO] === NIV Weekly Digest - settimana 49/2026 ===
+2026-12-04 08:40:01,101 [WARNING] === MODALITA' DRY RUN ATTIVA: nessun invio ===
+2026-12-04 08:40:01,101 [INFO] Selezione finale: 5 articoli (5 NIV + 0 EM)
+2026-12-04 08:40:01,101 [WARNING] Ripescaggio: 2 articoli di medicina d'urgenza dalla riserva al posto degli esclusi (10000010, 10000011)
+2026-12-04 08:40:01,101 [INFO] === DRY RUN: nessun invio, né email né Telegram ===
+2026-12-04 08:40:01,101 [INFO] Anteprima HTML scritta in anteprima_digest.html
+2026-12-04 08:40:01,101 [INFO] --- SELEZIONE FINALE ---
+2026-12-04 08:40:01,101 [INFO]   01. [10000000] Respir Care (niv) - tipo n/d
+2026-12-04 08:40:01,101 [INFO]       NIV study 0
+2026-12-04 08:40:01,101 [INFO]       badge: nessuno
+2026-12-04 08:40:01,101 [INFO]       rilevanza: 
+2026-12-04 08:40:01,101 [INFO]       limite: 
+2026-12-04 08:40:01,101 [INFO]   02. [10000002] Respir Care (niv) - tipo n/d
+2026-12-04 08:40:01,101 [INFO]       NIV study 2
+2026-12-04 08:40:01,101 [INFO]       badge: nessuno
+2026-12-04 08:40:01,101 [INFO]       rilevanza: 
+2026-12-04 08:40:01,102 [INFO]       limite: 
+2026-12-04 08:40:01,102 [INFO]   03. [10000004] Respir Care (niv) - tipo n/d
+2026-12-04 08:40:01,102 [INFO]       NIV study 4
+2026-12-04 08:40:01,102 [INFO]       badge: nessuno
+2026-12-04 08:40:01,102 [INFO]       rilevanza: 
+2026-12-04 08:40:01,102 [INFO]       limite: 
+2026-12-04 08:40:01,102 [INFO]   04. [10000010] Respir Care (em) - tipo n/d
+2026-12-04 08:40:01,102 [INFO]       NIV study 10
+2026-12-04 08:40:01,102 [INFO]       badge: nessuno
+2026-12-04 08:40:01,102 [INFO]       rilevanza: 
+2026-12-04 08:40:01,102 [INFO]       limite: 
+2026-12-04 08:40:01,102 [INFO]   05. [10000011] Respir Care (em) - tipo n/d
+2026-12-04 08:40:01,102 [INFO]       NIV study 11
+2026-12-04 08:40:01,102 [INFO]       badge: nessuno
+2026-12-04 08:40:01,102 [INFO]       rilevanza: 
+2026-12-04 08:40:01,102 [INFO]       limite: 
+2026-12-04 08:40:01,102 [INFO] Podcast da allegare: nessuno (la mail partirebbe senza)
+2026-12-04 08:40:01,102 [INFO] === OK (dry run) ===
+2026-12-04 08:40:01,104 [INFO] === NIV Weekly Digest - settimana 49/2026 ===
+2026-12-04 08:40:01,104 [WARNING] === MODALITA' DRY RUN ATTIVA: nessun invio ===
+2026-12-04 08:40:01,104 [INFO] Selezione finale: 5 articoli (5 NIV + 0 EM)
+2026-12-04 08:40:01,105 [INFO] === DRY RUN: nessun invio, né email né Telegram ===
+2026-12-04 08:40:01,105 [INFO] Anteprima HTML scritta in anteprima_digest.html
+2026-12-04 08:40:01,105 [INFO] --- SELEZIONE FINALE ---
+2026-12-04 08:40:01,105 [INFO]   01. [10000000] Respir Care (niv) - tipo n/d
+2026-12-04 08:40:01,105 [INFO]       NIV study 0
+2026-12-04 08:40:01,105 [INFO]       badge: nessuno
+2026-12-04 08:40:01,105 [INFO]       rilevanza: 
+2026-12-04 08:40:01,105 [INFO]       limite: 
+2026-12-04 08:40:01,105 [INFO]   02. [10000001] Respir Care (niv) - tipo n/d
+2026-12-04 08:40:01,105 [INFO]       NIV study 1
+2026-12-04 08:40:01,105 [INFO]       badge: nessuno
+2026-12-04 08:40:01,105 [INFO]       rilevanza: 
+2026-12-04 08:40:01,105 [INFO]       limite: 
+2026-12-04 08:40:01,105 [INFO]   03. [10000002] Respir Care (niv) - tipo n/d
+2026-12-04 08:40:01,105 [INFO]       NIV study 2
+2026-12-04 08:40:01,105 [INFO]       badge: nessuno
+2026-12-04 08:40:01,105 [INFO]       rilevanza: 
+2026-12-04 08:40:01,105 [INFO]       limite: 
+2026-12-04 08:40:01,105 [INFO]   04. [10000003] Respir Care (niv) - tipo n/d
+2026-12-04 08:40:01,105 [INFO]       NIV study 3
+2026-12-04 08:40:01,105 [INFO]       badge: nessuno
+2026-12-04 08:40:01,105 [INFO]       rilevanza: 
+2026-12-04 08:40:01,105 [INFO]       limite: 
+2026-12-04 08:40:01,106 [INFO]   05. [10000004] Respir Care (niv) - tipo n/d
+2026-12-04 08:40:01,106 [INFO]       NIV study 4
+2026-12-04 08:40:01,106 [INFO]       badge: nessuno
+2026-12-04 08:40:01,106 [INFO]       rilevanza: 
+2026-12-04 08:40:01,106 [INFO]       limite: 
+2026-12-04 08:40:01,106 [INFO] Podcast da allegare: nessuno (la mail partirebbe senza)
+2026-12-04 08:40:01,106 [INFO] === OK (dry run) ===
+2026-12-04 08:40:01,107 [INFO] === NIV Weekly Digest - settimana 49/2026 ===
+2026-12-04 08:40:01,107 [WARNING] === MODALITA' DRY RUN ATTIVA: nessun invio ===
+2026-12-04 08:40:01,107 [INFO] Selezione finale: 5 articoli (5 NIV + 0 EM)
+2026-12-04 08:40:01,108 [WARNING] Ripescaggio: 2 articoli di medicina d'urgenza dalla riserva al posto degli esclusi (10000010, 10000011)
+2026-12-04 08:40:01,108 [INFO] === DRY RUN: nessun invio, né email né Telegram ===
+2026-12-04 08:40:01,108 [INFO] Anteprima HTML scritta in anteprima_digest.html
+2026-12-04 08:40:01,108 [INFO] --- SELEZIONE FINALE ---
+2026-12-04 08:40:01,108 [INFO]   01. [10000003] Respir Care (niv) - tipo n/d
+2026-12-04 08:40:01,108 [INFO]       NIV study 3
+2026-12-04 08:40:01,108 [INFO]       badge: nessuno
+2026-12-04 08:40:01,108 [INFO]       rilevanza: 
+2026-12-04 08:40:01,108 [INFO]       limite: 
+2026-12-04 08:40:01,108 [INFO]   02. [10000004] Respir Care (niv) - tipo n/d
+2026-12-04 08:40:01,108 [INFO]       NIV study 4
+2026-12-04 08:40:01,108 [INFO]       badge: nessuno
+2026-12-04 08:40:01,108 [INFO]       rilevanza: 
+2026-12-04 08:40:01,108 [INFO]       limite: 
+2026-12-04 08:40:01,108 [INFO]   03. [10000011] Respir Care (em) - tipo n/d
+2026-12-04 08:40:01,108 [INFO]       NIV study 11
+2026-12-04 08:40:01,108 [INFO]       badge: nessuno
+2026-12-04 08:40:01,108 [INFO]       rilevanza: 
+2026-12-04 08:40:01,108 [INFO]       limite: 
+2026-12-04 08:40:01,109 [INFO] Podcast da allegare: nessuno (la mail partirebbe senza)
+2026-12-04 08:40:01,109 [INFO] === OK (dry run) ===
+2026-12-04 08:40:01,110 [INFO] === NIV Weekly Digest - settimana 49/2026 ===
+2026-12-04 08:40:01,111 [WARNING] === MODALITA' DRY RUN ATTIVA: nessun invio ===
+2026-12-04 08:40:01,111 [INFO] Selezione finale: 5 articoli (5 NIV + 0 EM)
+2026-12-04 08:40:01,111 [WARNING] Ripescaggio: 1 articoli di medicina d'urgenza dalla riserva al posto degli esclusi (10000010)
+2026-12-04 08:40:01,111 [WARNING] Ripescaggio: 1 articoli di medicina d'urgenza dalla riserva al posto degli esclusi (10000011)
+2026-12-04 08:40:01,111 [INFO] === DRY RUN: nessun invio, né email né Telegram ===
+2026-12-04 08:40:01,111 [INFO] Anteprima HTML scritta in anteprima_digest.html
+2026-12-04 08:40:01,111 [INFO] --- SELEZIONE FINALE ---
+2026-12-04 08:40:01,111 [INFO]   01. [10000000] Respir Care (niv) - tipo n/d
+2026-12-04 08:40:01,111 [INFO]       NIV study 0
+2026-12-04 08:40:01,111 [INFO]       badge: nessuno
+2026-12-04 08:40:01,111 [INFO]       rilevanza: 
+2026-12-04 08:40:01,111 [INFO]       limite: 
+2026-12-04 08:40:01,111 [INFO]   02. [10000002] Respir Care (niv) - tipo n/d
+2026-12-04 08:40:01,111 [INFO]       NIV study 2
+2026-12-04 08:40:01,111 [INFO]       badge: nessuno
+2026-12-04 08:40:01,111 [INFO]       rilevanza: 
+2026-12-04 08:40:01,111 [INFO]       limite: 
+2026-12-04 08:40:01,111 [INFO]   03. [10000003] Respir Care (niv) - tipo n/d
+2026-12-04 08:40:01,111 [INFO]       NIV study 3
+2026-12-04 08:40:01,111 [INFO]       badge: nessuno
+2026-12-04 08:40:01,111 [INFO]       rilevanza: 
+2026-12-04 08:40:01,112 [INFO]       limite: 
+2026-12-04 08:40:01,112 [INFO]   04. [10000004] Respir Care (niv) - tipo n/d
+2026-12-04 08:40:01,112 [INFO]       NIV study 4
+2026-12-04 08:40:01,112 [INFO]       badge: nessuno
+2026-12-04 08:40:01,112 [INFO]       rilevanza: 
+2026-12-04 08:40:01,112 [INFO]       limite: 
+2026-12-04 08:40:01,112 [INFO]   05. [10000011] Respir Care (em) - tipo n/d
+2026-12-04 08:40:01,112 [INFO]       NIV study 11
+2026-12-04 08:40:01,112 [INFO]       badge: nessuno
+2026-12-04 08:40:01,112 [INFO]       rilevanza: 
+2026-12-04 08:40:01,112 [INFO]       limite: 
+2026-12-04 08:40:01,112 [INFO] Podcast da allegare: nessuno (la mail partirebbe senza)
+2026-12-04 08:40:01,112 [INFO] === OK (dry run) ===
+2026-12-04 08:40:03,656 [INFO] Instagram: prima immagine con la pagina di iscrizione (235 KB)
+2026-12-04 08:40:04,479 [INFO] Instagram (prova a vuoto): 4 diapositive e didascalia in /tmp/tmpr6ujk21m/instagram/
+2026-12-04 08:40:07,314 [INFO] Instagram: prima immagine con la pagina di iscrizione (235 KB)
+2026-12-04 08:40:08,100 [INFO] Instagram (prova a vuoto): 4 diapositive e didascalia in /tmp/tmpr6ujk21m/instagram/
+2026-12-04 08:40:08,653 [INFO] Instagram: non configurato (IG_USER_ID / FB_PAGE_ID / IG_PAGE_TOKEN) - salto
+2026-12-04 08:40:08,655 [INFO] Telegram: podcast inviato (mp4, 0.0 MB)
+2026-12-04 08:40:08,655 [INFO] Telegram: podcast inviato (mp4, 0.0 MB)
+2026-12-04 08:40:08,656 [WARNING] Telegram: TELEGRAM_BOT_TOKEN o TELEGRAM_CHAT_ID mancanti - podcast non inviato
+2026-12-04 08:40:08,656 [WARNING] Telegram: podcast mp4 non inviato (HTTP 413 Request Entity Too Large)
+2026-12-04 08:40:08,657 [INFO] Telegram: podcast inviato (mp3, 0.0 MB)
+2026-12-04 08:40:08,670 [INFO] X: post pubblicato -> T1
+2026-12-04 08:40:08,673 [ERROR] X: post non pubblicato (HTTP 402: CreditsDepleted)
+2026-12-04 08:40:08,683 [INFO] X: post pubblicato -> T1
+2026-12-04 08:40:08,690 [ERROR] X: post non pubblicato (X ha rifiutato il video: {'code': 1})
+2026-12-04 08:40:08,693 [INFO] X (prova a vuoto): post con il Reel, testo in /tmp/tmp6kbfxxur/testo-x.txt
+2026-12-04 08:40:08,694 [INFO] X: chiavi mancanti (X_API_KEY, X_API_SECRET, X_ACCESS_TOKEN, X_ACCESS_SECRET) - non pubblico
+2026-12-04 08:40:08,696 [ERROR] X: post non pubblicato (boom)
+2026-12-04 08:40:08,697 [INFO] YouTube (prova a vuoto): schede, stesso video di Instagram; titolo e descrizione in /tmp/tmpr60_6oxn/
+2026-12-04 08:40:08,702 [INFO] YouTube: video pubblicato -> https://youtu.be/VID1 (0.0 MB)
+2026-12-04 08:40:08,711 [INFO] YouTube: YT_CLIENT_ID / YT_CLIENT_SECRET / YT_REFRESH_TOKEN mancanti - non pubblico
