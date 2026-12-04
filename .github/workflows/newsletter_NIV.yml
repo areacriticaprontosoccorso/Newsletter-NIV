@@ -39,12 +39,16 @@ on:
         description: "Rimanda SOLO la mail (se e' fallita): prende la corsa di questa settimana con '=== Email: FALLITO ===' (o quella di run_id) e la rimanda a tutti i destinatari; niente Reel, Telegram o social, nessuna chiamata a Claude o Gemini"
         type: boolean
         default: false
+      rigenera_podcast:
+        description: "Rifa' il podcast dal copione GIA' scritto (niente Claude, solo la voce Gemini) e, se riesce, rimanda a tutti la mail col podcast; prende la corsa di questa settimana con il podcast non riuscito (o quella di run_id). Se la voce viene scartata di nuovo non parte nessuna mail. Con dry_run prepara tutto senza spedire"
+        type: boolean
+        default: false
       ripubblica_cosa:
         description: "Cosa ripubblicare (con ripubblica_reel): ig_schede, ig_podcast, carosello, x, email (rimanda la sola mail, se e' fallita)"
         type: string
         default: "ig_schede,ig_podcast"
       run_id:
-        description: "Facoltativo, con ripubblica_reel o rimanda_email: numero della corsa da ripubblicare (dall'indirizzo della pagina del run)"
+        description: "Facoltativo, con ripubblica_reel, rimanda_email o rigenera_podcast: numero della corsa da ripubblicare (dall'indirizzo della pagina del run)"
         type: string
         default: ""
 
@@ -75,7 +79,7 @@ jobs:
     # Newsletter pochi minuti; il podcast (voce Gemini, verifica Whisper, video) fino a 25.
     timeout-minutes: 45
     env:
-      RIPUBBLICA: ${{ (inputs.ripubblica_reel || inputs.rimanda_email) && '1' || '' }}
+      RIPUBBLICA: ${{ (inputs.ripubblica_reel || inputs.rimanda_email || inputs.rigenera_podcast) && '1' || '' }}
     # contents: write serve solo alla strada di riserva dei Reel: se Instagram rifiuta il caricamento
     # diretto, il video sta pochi minuti come allegato di una release temporanea (poi cancellata).
     # actions: read serve a ripubblica.py per scaricare l'artifact di una corsa precedente.
@@ -106,7 +110,7 @@ jobs:
       # Podcast: Whisper (verifica della voce e sottotitoli), numeri in lettere, audio. Non
       # bloccante: se fallisce, la newsletter esce senza podcast. Il modello resta in cache.
       - name: Cache modelli e pacchetti del podcast
-        if: env.RIPUBBLICA != '1'
+        if: env.RIPUBBLICA != '1' || inputs.rigenera_podcast
         uses: actions/cache@v4
         with:
           path: |
@@ -116,7 +120,7 @@ jobs:
 
       - name: Installa dipendenze podcast
         id: dipendenze_podcast
-        if: env.RIPUBBLICA != '1'
+        if: env.RIPUBBLICA != '1' || inputs.rigenera_podcast
         continue-on-error: true
         timeout-minutes: 10
         run: pip install faster-whisper==1.2.1 num2words==0.5.14 soundfile librosa==0.11.0
@@ -178,10 +182,17 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
           RUN_ID: ${{ inputs.run_id }}
-          RIPUBBLICA_COSA: ${{ inputs.rimanda_email && 'email' || inputs.ripubblica_cosa }}
-          # servono a rimandare la mail (rimanda_email): senza, il login a Gmail parte vuoto
+          RIPUBBLICA_COSA: ${{ inputs.rimanda_email && 'email' || inputs.rigenera_podcast && 'podcast_email' || inputs.ripubblica_cosa }}
+          # servono a rimandare la mail (rimanda_email, rigenera_podcast): senza, il login a Gmail parte vuoto
           GMAIL_USER: ${{ secrets.GMAIL_USER }}
           GMAIL_APP_PASSWORD: ${{ secrets.GMAIL_APP_PASSWORD }}
+          # rigenera_podcast: voce Gemini (nessuna chiamata a Claude) e Whisper per la verifica
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          PODCAST_DIPENDENZE: ${{ steps.dipendenze_podcast.outcome || 'skipped' }}
+          TQDM_DISABLE: '1'
+          HF_HUB_DISABLE_PROGRESS_BARS: '1'
+          # prova a vuoto (dry_run): prepara anteprima e podcast, nessuna mail
+          DRY_RUN: ${{ inputs.dry_run && '1' || '' }}
           FB_PAGE_ID: ${{ secrets.FB_PAGE_ID }}
           FB_PAGE_TOKEN: ${{ secrets.FB_PAGE_TOKEN }}
           IG_USER_ID: ${{ secrets.IG_USER_ID }}
