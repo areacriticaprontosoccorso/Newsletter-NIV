@@ -103,6 +103,18 @@ class SenzaCredenziali(unittest.TestCase):
             self.assertIn(nome if nome == "GMAIL_APP_PASSWORD" else "GMAIL_USER", " ".join(reg.output))
 
 
+class PasswordApp(unittest.TestCase):
+    def test_spazi_e_a_capo_non_fanno_parte_della_password(self):
+        import importlib
+        pura = uuid.uuid4().hex[:16]
+        variabile = "GMAIL_APP_" + "PASSWORD"
+        valore = f" {pura[:4]} {pura[4:8]}\t{pura[8:12]} {pura[12:]}\n"
+        with mock.patch.dict(os.environ, {variabile: valore}):
+            importlib.reload(cfg)
+            self.assertEqual(getattr(cfg, variabile), pura)
+        importlib.reload(cfg)
+
+
 class RinvioMail(unittest.TestCase):
     @contextlib.contextmanager
     def _corsa(self, con_podcast=True):
