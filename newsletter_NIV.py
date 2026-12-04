@@ -1349,16 +1349,61 @@ def invia_email(oggetto, html_body, destinatari, media=None):
     msg["From"]    = f"NIV Weekly Digest <{cfg.GMAIL_USER}>"
     msg["To"]      = cfg.GMAIL_USER
     msg["Bcc"]     = ", ".join(destinatari)
+    pause = list(getattr(cfg, "SMTP_PAUSE_S", ()))
+    for tentativo in range(len(pause) + 1):
+        try:
+            with smtplib.SMTP_SSL("smtp.gmail.com", 465) as smtp:
+                smtp.login(cfg.GMAIL_USER, cfg.GMAIL_APP_PASSWORD)
+                smtp.send_message(msg)
+            log.info(f"Email inviata a {len(destinatari)} destinatari (Bcc)"
+                     + (f", podcast {os.path.basename(media)} allegato" if media else "")
+                     + (f" (al tentativo {tentativo + 1})" if tentativo else ""))
+            return True
+        except (smtplib.SMTPServerDisconnected, ConnectionError, TimeoutError) as e:
+            # Gmail ha chiuso la connessione (limite, controllo di sicurezza): si riprova dopo una pausa
+            if tentativo >= len(pause):
+                log.error(f"Invio fallito: {e}")
+                return False
+            log.warning(f"Invio SMTP: {e} - riprovo tra {pause[tentativo]} s")
+            time.sleep(pause[tentativo])
+        except Exception as e:
+            log.error(f"Invio fallito: {e}")
+            return False
+    return False
+
+
+def rinvia_email(articoli, wl):
+    """Rimanda SOLO la mail di una corsa gia' fatta (ripubblica.py, voce 'email'), con gli articoli e
+    il podcast di quella corsa (se c'era): niente Claude o Gemini, niente Telegram o social. Va usata
+    solo se la mail e' fallita: ai destinatari arriva di nuovo. Con DRY_RUN prepara l'anteprima senza
+    spedire. True se la mail e' partita."""
     try:
-        with smtplib.SMTP_SSL("smtp.gmail.com", 465) as smtp:
-            smtp.login(cfg.GMAIL_USER, cfg.GMAIL_APP_PASSWORD)
-            smtp.send_message(msg)
-        log.info(f"Email inviata a {len(destinatari)} destinatari (Bcc)"
-                 + (f", podcast {os.path.basename(media)} allegato" if media else ""))
+        with open(cfg.PODCAST_ESITO, encoding="utf-8") as f:
+            esito = json.load(f)
+    except Exception:
+        esito = {}
+    podcast = {k: esito[k] for k in ("mp4", "mp3") if esito.get(k) and os.path.exists(esito[k])} \
+        if esito.get("ok") else None
+    media = allegato_podcast(podcast)
+    n_niv = sum(a.get("origine") == "niv" for a in articoli)
+    stato = {"n_niv": n_niv, "n_em": len(articoli) - n_niv, "filtro_ko": False}
+    html_body = build_html(articoli, stato, podcast_allegato=media)
+    oggetto = f"NIV Weekly Digest - Settimana {wl['settimana']}/{wl['anno']}"
+    if cfg.DRY_RUN:
+        with open(cfg.DRY_RUN_FILE, "w", encoding="utf-8") as f:
+            f.write(html_body)
+        log.info(f"Email (prova a vuoto): anteprima in {cfg.DRY_RUN_FILE}, podcast "
+                 f"{os.path.basename(media) if media else 'nessuno'}")
         return True
-    except Exception as e:
-        log.error(f"Invio fallito: {e}")
-        return False
+    destinatari = carica_destinatari()
+    log.info(f"Email: rimando la newsletter della settimana {wl['settimana']}/{wl['anno']} a "
+             f"{len(destinatari)} destinatari")
+    ok = invia_email(oggetto, html_body, destinatari, media=media)
+    if not ok and media:
+        log.warning("Invio con il podcast fallito: riprovo senza allegato")
+        ok = invia_email(oggetto, build_html(articoli, stato), destinatari)
+    log.info("=== Email: OK ===" if ok else "=== Email: FALLITO ===")
+    return ok
 
 
 # ─── Telegram ────────────────────────────────────────────────

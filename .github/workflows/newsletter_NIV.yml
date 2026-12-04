@@ -35,12 +35,16 @@ on:
         description: "Ripubblica SOLO i Reel falliti dell'ultima corsa di questa settimana (niente mail, Telegram, carosello, nessuna chiamata a Claude)"
         type: boolean
         default: false
+      rimanda_email:
+        description: "Rimanda SOLO la mail (se e' fallita): prende la corsa di questa settimana con '=== Email: FALLITO ===' (o quella di run_id) e la rimanda a tutti i destinatari; niente Reel, Telegram o social, nessuna chiamata a Claude o Gemini"
+        type: boolean
+        default: false
       ripubblica_cosa:
-        description: "Cosa ripubblicare (con ripubblica_reel): ig_schede, ig_podcast, carosello, x"
+        description: "Cosa ripubblicare (con ripubblica_reel): ig_schede, ig_podcast, carosello, x, email (rimanda la sola mail, se e' fallita)"
         type: string
         default: "ig_schede,ig_podcast"
       run_id:
-        description: "Facoltativo, con ripubblica_reel: numero della corsa da ripubblicare (dall'indirizzo della pagina del run)"
+        description: "Facoltativo, con ripubblica_reel o rimanda_email: numero della corsa da ripubblicare (dall'indirizzo della pagina del run)"
         type: string
         default: ""
 
@@ -71,7 +75,7 @@ jobs:
     # Newsletter pochi minuti; il podcast (voce Gemini, verifica Whisper, video) fino a 25.
     timeout-minutes: 45
     env:
-      RIPUBBLICA: ${{ inputs.ripubblica_reel && '1' || '' }}
+      RIPUBBLICA: ${{ (inputs.ripubblica_reel || inputs.rimanda_email) && '1' || '' }}
     # contents: write serve solo alla strada di riserva dei Reel: se Instagram rifiuta il caricamento
     # diretto, il video sta pochi minuti come allegato di una release temporanea (poi cancellata).
     # actions: read serve a ripubblica.py per scaricare l'artifact di una corsa precedente.
@@ -174,7 +178,7 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
           RUN_ID: ${{ inputs.run_id }}
-          RIPUBBLICA_COSA: ${{ inputs.ripubblica_cosa }}
+          RIPUBBLICA_COSA: ${{ inputs.rimanda_email && 'email' || inputs.ripubblica_cosa }}
           FB_PAGE_ID: ${{ secrets.FB_PAGE_ID }}
           FB_PAGE_TOKEN: ${{ secrets.FB_PAGE_TOKEN }}
           IG_USER_ID: ${{ secrets.IG_USER_ID }}

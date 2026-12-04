@@ -279,6 +279,9 @@ ARCHIVIO_ABILITATO = True
 ARCHIVIO_DIR       = "archivio"
 ARCHIVIO_FILE      = "digest-s{settimana}-{anno}.json"
 RIPUBBLICA_PREDEFINITE = "ig_schede,ig_podcast"
+# Invio SMTP: se Gmail chiude la connessione si riprova dopo queste pause (secondi). Un errore di
+# accesso o di contenuto non si ripete.
+SMTP_PAUSE_S = (30, 120)
 
 IG_INTESTAZIONE = "NIV Weekly Digest — Settimana {settimana}/{anno}\nGli articoli più rilevanti sulla ventilazione non invasiva e sull'insufficienza respiratoria acuta."
 IG_CHIUSURA     = "Sintesi generate con supporto di intelligenza artificiale: verifica sempre la fonte originale. Iscrizione alla newsletter dal link in bio."
