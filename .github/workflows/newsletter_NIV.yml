@@ -179,6 +179,9 @@ jobs:
           GH_TOKEN: ${{ github.token }}
           RUN_ID: ${{ inputs.run_id }}
           RIPUBBLICA_COSA: ${{ inputs.rimanda_email && 'email' || inputs.ripubblica_cosa }}
+          # servono a rimandare la mail (rimanda_email): senza, il login a Gmail parte vuoto
+          GMAIL_USER: ${{ secrets.GMAIL_USER }}
+          GMAIL_APP_PASSWORD: ${{ secrets.GMAIL_APP_PASSWORD }}
           FB_PAGE_ID: ${{ secrets.FB_PAGE_ID }}
           FB_PAGE_TOKEN: ${{ secrets.FB_PAGE_TOKEN }}
           IG_USER_ID: ${{ secrets.IG_USER_ID }}

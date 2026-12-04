@@ -22,6 +22,12 @@ WL = {"settimana": 49, "anno": 2026, "giorno": 4, "mese": "Dicembre"}
 
 
 class Ritentativi(unittest.TestCase):
+    def setUp(self):
+        for nome in ("GMAIL_USER", "GMAIL_APP_PASSWORD"):
+            p = mock.patch.object(cfg, nome, "valore-finto-" + nome)
+            p.start()
+            self.addCleanup(p.stop)
+
     def _invia(self, effetti):
         with mock.patch.object(nl, "_smtp_apri") as apri, mock.patch.object(nl.time, "sleep") as pausa:
             apri.side_effect = effetti
@@ -78,6 +84,23 @@ class Ritentativi(unittest.TestCase):
                 self.assertLogs(nl.log, "ERROR") as lg:
             self._invia([server])
         self.assertFalse(any(valore in r for r in lg.output))
+
+
+class SenzaCredenziali(unittest.TestCase):
+    """Con GMAIL_USER o GMAIL_APP_PASSWORD vuoti (es. variabili non passate allo step del workflow)
+    Gmail chiude il collegamento al login: l'errore deve dire cosa manca, senza nemmeno connettersi."""
+
+    def test_dice_cosa_manca_e_non_si_connette(self):
+        for nome in ("GMAIL_USER", "GMAIL_APP_PASSWORD"):
+            with self.subTest(nome=nome), \
+                    mock.patch.object(cfg, "GMAIL_USER", "" if nome == "GMAIL_USER" else "u@example.org"), \
+                    mock.patch.object(cfg, "GMAIL_APP_PASSWORD", "" if nome == "GMAIL_APP_PASSWORD" else "x"), \
+                    mock.patch.object(nl, "_smtp_apri") as apri, \
+                    self.assertLogs(level="ERROR") as reg:
+                self.assertFalse(nl.invia_email("O", "<p>ciao</p>", ["a@example.org"]))
+            apri.assert_not_called()
+            self.assertIn("manca", " ".join(reg.output))
+            self.assertIn(nome if nome == "GMAIL_APP_PASSWORD" else "GMAIL_USER", " ".join(reg.output))
 
 
 class RinvioMail(unittest.TestCase):
