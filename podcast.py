@@ -1237,12 +1237,13 @@ def locandine_video(oggi=None):
 
 
 def chiusura_podcast(con_corsi):
-    """(testo, n. parole dell'invito ai corsi, n. parole dei saluti). Con corsi in programma la chiusura
-    e': avvertenza, invito ai corsi, saluti; senza, avvertenza e saluti."""
+    """(testo, n. parole dell'invito ai corsi, n. parole dei saluti). La chiusura e': avvertenza,
+    invito ai corsi (solo con corsi in programma), invito a iscriversi, saluti."""
     avviso, saluti = cfg.PODCAST_CHIUSURA_AVVISO, cfg.PODCAST_CHIUSURA_SALUTI
     invito = cfg.PODCAST_CHIUSURA_CORSI if con_corsi else ""
+    iscrizione = getattr(cfg, "PODCAST_CHIUSURA_ISCRIZIONE", "")
     parole = lambda t: len(testo_visibile(t).split())
-    return " ".join(x for x in (avviso, invito, saluti) if x), parole(invito), parole(saluti)
+    return " ".join(x for x in (avviso, invito, iscrizione, saluti) if x), parole(invito), parole(saluti)
 
 
 def inizio_invito_corsi(tempi_parole, n_invito, n_saluti, ini_chiusura, fin_chiusura, testo_chiusura):
@@ -1256,6 +1257,67 @@ def inizio_invito_corsi(tempi_parole, n_invito, n_saluti, ini_chiusura, fin_chiu
     vis = testo_visibile(testo_chiusura)
     pos = vis.find(testo_visibile(cfg.PODCAST_CHIUSURA_CORSI))
     return ini_chiusura + (fin_chiusura - ini_chiusura) * max(0, pos) / max(1, len(vis))
+
+
+def inizio_invito_iscrizione(tempi_parole, n_saluti, ini_chiusura, fin_chiusura, testo_chiusura):
+    """Quando comincia l'invito a iscriversi (tempo dell'audio grezzo), come inizio_invito_corsi:
+    e' l'ultima frase prima dei saluti. None se la chiusura non ha l'invito."""
+    frase = testo_visibile(getattr(cfg, "PODCAST_CHIUSURA_ISCRIZIONE", ""))
+    n = len(frase.split())
+    if not n:
+        return None
+    if tempi_parole and len(tempi_parole) >= n + n_saluti:
+        return tempi_parole[len(tempi_parole) - n_saluti - n][1]
+    vis = testo_visibile(testo_chiusura)
+    return ini_chiusura + (fin_chiusura - ini_chiusura) * max(0, vis.find(frase)) / max(1, len(vis))
+
+
+def html_pagina_iscrizione(schermata_b64):
+    """Diapositiva 4:5 con la schermata della pagina di iscrizione in una finestra di browser (con
+    l'indirizzo vero) e una fascia scura libera in fondo, dove stanno i sottotitoli."""
+    indirizzo = re.sub(r"^https?://", "", getattr(cfg, "NEWSLETTER_PAGE_URL", "")).rstrip("/")
+    return f"""<!DOCTYPE html><html lang="it"><head><meta charset="UTF-8"></head>
+<body style="margin:0;width:{VIDEO_L}px;height:{VIDEO_A}px;background:{cfg.COLOR_DARK};overflow:hidden;
+             display:flex;flex-direction:column;align-items:center;">
+  <div style="background:{cfg.COLOR_ACCENT};height:12px;width:100%;flex:none;"></div>
+  <div style="margin-top:30px;width:805px;flex:none;border-radius:18px;overflow:hidden;background:#111;
+              box-shadow:0 18px 50px rgba(0,0,0,.55);">
+    <div style="height:72px;background:#e9ebec;display:flex;align-items:center;justify-content:center;
+                font:22px monospace;color:#222;white-space:nowrap;">{nr.esc(indirizzo)}</div>
+    <img src="data:image/png;base64,{schermata_b64}" style="display:block;width:805px;height:1100px;"/>
+  </div>
+</body></html>"""
+
+
+def genera_pagina_iscrizione(dest):
+    """Fotografa la pagina di iscrizione del repo e la compone nella diapositiva `dest`. Mai
+    eccezioni: senza Playwright o senza la pagina restituisce None (il video esce senza)."""
+    try:
+        pagina = getattr(cfg, "PODCAST_PAGINA_ISCRIZIONE", "")
+        if not pagina or not getattr(cfg, "PODCAST_CHIUSURA_ISCRIZIONE", ""):
+            return None
+        if not os.path.isabs(pagina):
+            pagina = os.path.join(os.path.dirname(os.path.abspath(__file__)), pagina)
+        if not os.path.exists(pagina):
+            log.warning(f"Pagina di iscrizione '{pagina}' non trovata: video senza la schermata")
+            return None
+        from playwright.sync_api import sync_playwright
+        with sync_playwright() as p:
+            b = p.chromium.launch(args=["--no-sandbox"])
+            try:
+                vista = b.new_page(viewport={"width": 600, "height": 820}, device_scale_factor=2)
+                vista.goto(pathlib.Path(pagina).as_uri(), wait_until="load", timeout=cfg.IMG_TIMEOUT_MS)
+                vista.wait_for_timeout(700)          # il tempo ai caratteri web di caricarsi
+                schermata = base64.b64encode(vista.screenshot(type="png")).decode("ascii")
+                diap = b.new_page(viewport={"width": VIDEO_L, "height": VIDEO_A})
+                diap.set_content(html_pagina_iscrizione(schermata), wait_until="load")
+                diap.screenshot(path=dest)
+            finally:
+                b.close()
+        return dest
+    except Exception as e:
+        log.warning(f"Schermata della pagina di iscrizione non generata ({e})")
+        return None
 
 
 def html_locandina_corsi(png_b64):
@@ -1320,14 +1382,17 @@ def piano_coda(durata_chiusura, n_locandine, sec_loghi, minimo=3.5):
 
 
 def genera_video(mp3, sezioni, immagini, copertina, dest, sottotitoli=None, locandine=None, loghi=None,
-                 inizio_corsi=None):
+                 inizio_corsi=None, iscrizione=None, inizio_iscrizione=None):
     """sezioni: [(inizio_s, fine_s), ...] = intro, articoli..., chiusura.
     Sull'intro e sulla chiusura la copertina, su ogni articolo la sua scheda.
     `locandine`: immagini in coda (le locandine dei corsi e, ultima, i loghi). Le locandine compaiono
     quando la voce comincia l'invito ai corsi (`inizio_corsi`, secondi dell'MP3; senza, all'inizio della
     chiusura) e restano fino alla fine della voce e dei saluti, dividendosi quel tempo; poi i loghi,
     PODCAST_LOCANDINA_SEC secondi in silenzio (l'audio si allunga con una pausa; l'MP3 resta com'e').
-    `loghi`: il file dei loghi (predefinito: loghi_video())."""
+    `loghi`: il file dei loghi (predefinito: loghi_video()).
+    `iscrizione` (diapositiva) e `inizio_iscrizione` (secondi dell'MP3): dopo le locandine, quando
+    la voce comincia l'invito a iscriversi, la pagina di iscrizione per PODCAST_ISCRIZIONE_SEC
+    secondi, poi i loghi per il resto dell'audio (mai meno di PODCAST_LOCANDINA_SEC)."""
     sec = getattr(cfg, "PODCAST_LOCANDINA_SEC", 5)
     loghi = loghi if loghi is not None else loghi_video()
     # Il montaggio per concatenazione vuole immagini dello stesso formato delle schede
@@ -1362,13 +1427,25 @@ def genera_video(mp3, sezioni, immagini, copertina, dest, sottotitoli=None, loca
     sulla_copertina = max(0.0, ini_corsi - ini_chiusura)        # avvertenza: ancora la copertina
     dur_corsi = max(0.5, fin_chiusura - ini_corsi)
     per_locandina, silenzio = piano_coda(dur_corsi, len(corsi_png), sec if loghi_png else 0.0)
+    sec_loghi, sec_iscr = sec, 0.0
+    con_iscrizione = bool(iscrizione and inizio_iscrizione is not None and os.path.exists(iscrizione))
+    if con_iscrizione:
+        ini_iscr = min(max(inizio_iscrizione, ini_corsi + (0.5 if corsi_png else 0.0)), fin_chiusura - 0.5)
+        sec_iscr = float(getattr(cfg, "PODCAST_ISCRIZIONE_SEC", 5))
+        per_locandina = (ini_iscr - ini_corsi) / len(corsi_png) if corsi_png else 0.0
+        sulla_copertina = max(0.0, (ini_corsi if corsi_png else ini_iscr) - ini_chiusura)
+        if loghi_png:
+            sec_loghi = max(sec, fin_chiusura - ini_iscr - sec_iscr)
+        else:
+            sec_iscr = max(sec_iscr, fin_chiusura - ini_iscr)
+        silenzio = max(0.0, ini_iscr + sec_iscr + (sec_loghi if loghi_png else 0.0) - fin_chiusura)
     lista = os.path.join(cfg.PODCAST_DIR, "diapositive.txt")
     with open(lista, "w", encoding="utf-8") as f:
         # intro e articoli: ognuno dura quanto il suo testo; della chiusura, la copertina sta fino
         # all'invito ai corsi, poi le locandine (se ci sono)
         for img, (ini, fin) in list(zip(sequenza, sezioni))[:-1]:
             f.write(f"file '{os.path.abspath(img)}'\nduration {max(0.5, fin - ini):.3f}\n")
-        if not corsi_png:
+        if not corsi_png and not con_iscrizione:
             f.write(f"file '{os.path.abspath(sequenza[-1])}'\nduration {max(0.5, fin_chiusura - ini_chiusura):.3f}\n")
         elif sulla_copertina > 0.05:
             f.write(f"file '{os.path.abspath(sequenza[-1])}'\nduration {sulla_copertina:.3f}\n")
@@ -1376,8 +1453,11 @@ def genera_video(mp3, sezioni, immagini, copertina, dest, sottotitoli=None, loca
         for img in corsi_png:
             f.write(f"file '{os.path.abspath(img)}'\nduration {per_locandina:.3f}\n")
             ultima = img
+        if con_iscrizione:
+            f.write(f"file '{os.path.abspath(iscrizione)}'\nduration {sec_iscr:.3f}\n")
+            ultima = iscrizione
         if loghi_png:
-            f.write(f"file '{os.path.abspath(loghi_png)}'\nduration {sec:.3f}\n")
+            f.write(f"file '{os.path.abspath(loghi_png)}'\nduration {sec_loghi:.3f}\n")
             ultima = loghi_png
         f.write(f"file '{os.path.abspath(ultima)}'\n")
     base = (f"scale={VIDEO_L}:{VIDEO_A}:force_original_aspect_ratio=decrease,"
@@ -1714,14 +1794,21 @@ def genera(archivio=None, copione_file=None):
         if locandine:
             log.info(f"Video: {n_corsi} locandine sulla voce di chiusura, poi i loghi "
                      f"({getattr(cfg, 'PODCAST_LOCANDINA_SEC', 5)} s)")
-        t_corsi = inizio_invito_corsi(tempi_parole, n_invito, n_saluti, confini[-1][0], confini[-1][1],
-                                      chiusura)
+        n_iscr = len(testo_visibile(getattr(cfg, "PODCAST_CHIUSURA_ISCRIZIONE", "")).split())
+        t_corsi = inizio_invito_corsi(tempi_parole, n_invito, n_saluti + n_iscr, confini[-1][0],
+                                      confini[-1][1], chiusura)
         t_corsi = mappa(t_corsi) if t_corsi is not None else None
+        t_iscr = inizio_invito_iscrizione(tempi_parole, n_saluti, confini[-1][0], confini[-1][1], chiusura)
+        t_iscr = mappa(t_iscr) if t_iscr is not None else None
+        pagina = (genera_pagina_iscrizione(os.path.join(cfg.PODCAST_DIR, "pagina-iscrizione.png"))
+                  if t_iscr is not None else None)
         _, con_sottotitoli = genera_video(mp3, sezioni, immagini, copertina, mp4,
-                                          sottotitoli=ass, locandine=locandine, inizio_corsi=t_corsi)
+                                          sottotitoli=ass, locandine=locandine, inizio_corsi=t_corsi,
+                                          iscrizione=pagina, inizio_iscrizione=t_iscr)
         esito["sottotitoli"] = con_sottotitoli
-        # Per il Reel del podcast: da dove partono i saluti finali (dall'invito ai corsi, se c'e').
-        t_saluti = t_corsi
+        # Per il Reel del podcast: da dove partono i saluti finali (dall'invito ai corsi, se c'e',
+        # altrimenti da quello a iscriversi).
+        t_saluti = t_corsi if t_corsi is not None else t_iscr
         if t_saluti is None and tempi_parole and len(tempi_parole) >= n_saluti > 0:
             t_saluti = mappa(tempi_parole[len(tempi_parole) - n_saluti][1])
         if t_saluti is not None:
