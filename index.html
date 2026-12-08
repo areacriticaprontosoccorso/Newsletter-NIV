@@ -19,7 +19,7 @@
   <style>
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
     :root { --red: #e02020; --dark: #111; --mid: #1c1c1c; --border: rgba(255,255,255,0.1); }
-    html, body { height: 100%; }
+    html { height: 100%; }
     body { font-family: 'Instrument Sans', sans-serif; background: var(--dark); color: #fff; min-height: 100vh; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 2rem 1.5rem; position: relative; overflow-x: hidden; }
     body::before { content: ''; position: fixed; inset: 0; background-image: radial-gradient(circle, rgba(255,255,255,0.05) 1px, transparent 1px); background-size: 28px 28px; pointer-events: none; z-index: 0; }
     .blob { position: fixed; border-radius: 50%; filter: blur(90px); opacity: 0.12; pointer-events: none; animation: drift 12s ease-in-out infinite alternate; }
@@ -56,8 +56,15 @@
     #unsubscribe-btn { background: #555; color: #fff; }
     #unsubscribe-btn:hover { opacity: 0.85; }
     .note { font-size: 11px; color: rgba(255,255,255,0.25); margin-top: 1rem; text-align: center; }
-    .note.note-telegram { font-size: 15px; color: rgba(255,255,255,0.5); margin-top: 0.6rem; }
-    .note.note-telegram a { color: #ff6b6b; font-weight: 600; }
+    .social { margin-top: 2.75rem; text-align: center; }
+    .section-label { font-size: 11px; font-weight: 600; letter-spacing: 0.2em; text-transform: uppercase; color: var(--red); margin-bottom: 0.75rem; }
+    .social-links { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+    .social-links a { display: flex; align-items: center; justify-content: center; min-height: 48px; padding: 0 8px; background: var(--mid); border: 1px solid var(--border); border-radius: 12px; color: #fff; font-size: 14px; font-weight: 600; text-decoration: none; transition: border-color 0.2s; }
+    .social-links a:hover, .social-links a:focus-visible { border-color: var(--red); }
+    .corso { margin-top: 1.75rem; text-align: center; }
+    .corso[hidden] { display: none; }
+    .corso img { display: block; width: 100%; height: auto; border-radius: 12px; box-shadow: 0 2px 10px rgba(0,0,0,0.45); }
+    .corso-link { display: block; margin-top: 0.75rem; padding: 14px; border-radius: 12px; background: var(--red); color: #fff; font-size: 14px; font-weight: 600; text-decoration: none; }
     .feedback { display: none; margin-top: 1.25rem; padding: 14px 18px; border-radius: 10px; font-size: 14px; font-weight: 500; text-align: center; animation: popIn 0.35s ease both; }
     @keyframes popIn { from { opacity:0; transform:scale(0.95); } to { opacity:1; transform:scale(1); } }
     .feedback.success { background: rgba(224,32,32,0.1); border: 1px solid rgba(224,32,32,0.3); color: #ff6b6b; }
@@ -65,7 +72,7 @@
     .feedback.error { background: rgba(255,100,100,0.1); border: 1px solid rgba(255,100,100,0.3); color: #ff8888; }
     @media (max-width: 480px) {
       .input-row { flex-direction: column; }
-      input[type="email"] { border-radius: 12px; width: 100%; }
+      input[type="email"] { flex: none; height: 56px; border-radius: 12px; width: 100%; }
       .submit-btn { align-self: stretch; margin-left: 0; margin-top: 8px; border-radius: 12px; width: 100%; }
       .card { padding: 1.5rem 1.1rem; }
       .logo-img { height: 140px; }
@@ -99,7 +106,6 @@
         <div class="feedback success" id="sub-success" role="status" aria-live="polite">✓ Iscrizione completata! Benvenuto nella newsletter NIV.</div>
         <div class="feedback error" id="sub-error" role="alert" aria-live="assertive">Qualcosa è andato storto. Riprova tra poco.</div>
         <p class="note">Nessuno spam. Disiscrizione in qualsiasi momento.</p>
-        <p class="note note-telegram">Preferisci Telegram? <a href="https://t.me/emergencyultrasoundschool">Unisciti al canale</a></p>
       </div>
       <div class="panel" id="panel-unsubscribe">
         <p class="panel-title">Rimuovi la tua email</p>
@@ -113,6 +119,23 @@
         <p class="note">La rimozione è immediata e automatica.</p>
       </div>
     </div>
+    <nav class="social" aria-label="Seguici sui social">
+      <p class="section-label">Seguici</p>
+      <div class="social-links">
+        <a href="https://www.facebook.com/share/1DkUmjkQNW/" target="_blank" rel="noopener">Pagina Facebook</a>
+        <a href="https://www.facebook.com/share/g/1FRmTUpDAi/" target="_blank" rel="noopener">Gruppo Facebook</a>
+        <a href="https://www.instagram.com/areacriticaeprontosoccorsomeu2/" target="_blank" rel="noopener">Instagram</a>
+        <a href="https://t.me/emergencyultrasoundschool" target="_blank" rel="noopener">Telegram</a>
+      </div>
+    </nav>
+    <!-- Locandina del corso: visibile fino al giorno indicato in data-fino (compreso). -->
+    <section class="corso" id="corso" data-fino="2027-11-10" hidden>
+      <p class="section-label">Corso Insufficienza respiratoria acuta</p>
+      <a href="locandine/corso-niv-2027.jpg" target="_blank" rel="noopener">
+        <img src="locandine/corso-niv-2027.jpg" width="1200" height="1696" loading="lazy" alt="Locandina del corso Insufficienza respiratoria acuta: dalla CPAP alla ventilazione non invasiva, Aula Ravetti, Ospedale San Giovanni Bosco, Torino. I edizione 9–10 marzo 2027, II edizione 9–10 novembre 2027." />
+      </a>
+      <a class="corso-link" href="https://www.ecm.unito.it" target="_blank" rel="noopener">Iscriviti al corso su ecm.unito.it →</a>
+    </section>
   </main>
   <script>
     function switchTab(tab) {
@@ -128,6 +151,11 @@
     // Chi arriva dal link "Disiscriviti" della newsletter (…/#unsub)
     // vede direttamente il pannello di disiscrizione.
     if (location.hash === '#unsub') switchTab('unsubscribe');
+
+    // La locandina sparisce da sola il giorno dopo la fine della II edizione (ora italiana).
+    const corso = document.getElementById('corso');
+    const oggi = new Intl.DateTimeFormat('en-CA', { timeZone: 'Europe/Rome', year: 'numeric', month: '2-digit', day: '2-digit' }).format(new Date());
+    corso.hidden = oggi > corso.dataset.fino;
 
     const WORKER_URL = 'https://newsletter-niv.areacriticaprontosoccorso.workers.dev';
 
