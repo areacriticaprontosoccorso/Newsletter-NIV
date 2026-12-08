@@ -383,11 +383,15 @@ PODCAST_INTRO = ("Benvenuti! Questa è la newsletter settimanale sulla ventilazi
 PODCAST_TITOLO = "NIV Weekly Digest"
 PODCAST_TEMA   = "ventilazione non invasiva e insufficienza respiratoria"
 PODCAST_CORSI  = "niv"
-# Chiusura parlata: avvertenza, (se ci sono corsi in programma) l'invito ai corsi, saluti.
-# L'invito compare anche scritto sulle locandine, che appaiono mentre lo si dice.
+# Chiusura parlata: avvertenza, (se ci sono corsi in programma) l'invito ai corsi, l'invito a
+# iscriversi, saluti. L'invito ai corsi compare anche scritto sulle locandine, che appaiono mentre
+# lo si dice; sull'invito a iscriversi compare la schermata della pagina di iscrizione.
 PODCAST_CHIUSURA_AVVISO = ("Sintesi generate con l'intelligenza artificiale: verificate sempre sulle "
                            "fonti. Le sintesi complete e i link agli articoli sono nella newsletter.")
 PODCAST_CHIUSURA_CORSI = "Sei un medico d'emergenza-urgenza? Partecipa ai nostri corsi!"
+PODCAST_CHIUSURA_ISCRIZIONE = "Vuoi ricevere la newsletter per mail? Registrati alla nostra pagina!"   # "" = niente
+PODCAST_PAGINA_ISCRIZIONE = "index.html"     # pagina del repo da fotografare (quella di GitHub Pages)
+PODCAST_ISCRIZIONE_SEC = 5                   # quanto resta la schermata, dopo le locandine
 PODCAST_CHIUSURA_SALUTI = "Alla prossima."
 PODCAST_CHIUSURA = PODCAST_CHIUSURA_AVVISO + " " + PODCAST_CHIUSURA_SALUTI      # senza corsi
 
