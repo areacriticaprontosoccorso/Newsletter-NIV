@@ -37,6 +37,7 @@ from datetime import datetime, timedelta, timezone
 import config as cfg
 import corsi as avvisi
 import instagram
+import iscritti
 import telegram_podcast
 from quality import controlla_sintesi, salva_report
 
@@ -149,9 +150,14 @@ def _estrai_json_array(testo):
 
 
 def carica_destinatari():
-    """Destinatario fisso + iscritti da subscribers.json.
+    """Destinatario fisso + iscritti: dal KV privato di Cloudflare se ISCRITTI_URL/ISCRITTI_TOKEN sono
+    impostati (vedi worker/README.md), altrimenti da subscribers.json come prima.
     NB: il log riporta solo i CONTEGGI, mai gli indirizzi."""
     fisso = "francesco.panero@aslcittaditorino.it"
+    if iscritti.attivo():
+        # Iscritti nel KV privato di Cloudflare (ISCRITTI_URL e ISCRITTI_TOKEN impostati). Se lo scarico
+        # fallisce: ERROR nel log e solo il destinatario fisso, mai un vecchio elenco.
+        return iscritti.destinatari_completi([fisso])
     try:
         sub_path = os.path.join(os.path.dirname(os.path.abspath(__file__)), "subscribers.json")
         with open(sub_path, encoding="utf-8") as f:

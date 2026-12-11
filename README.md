@@ -1,6 +1,13 @@
 # Newsletter-NIV
 
 
+## Iscritti privati
+
+Gli iscritti stanno nel KV privato di Cloudflare, non su GitHub: il Worker `newsletter-niv` li salva lì e l'invio li
+scarica con un token (`ISCRITTI_URL` e `ISCRITTI_TOKEN`). Finché le due variabili non sono impostate si usa ancora
+`subscribers.json`. Passaggio e prove: [`worker/README.md`](worker/README.md). La cronologia di Git conserva
+comunque il vecchio file (vedi il passo 6 della guida).
+
 ## Selezione: solo articoli validati
 
 Il digest pubblica soltanto gli articoli confermati dai filtri AI (NIV e, per le

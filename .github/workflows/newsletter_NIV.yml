@@ -146,6 +146,9 @@ jobs:
           ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
           GMAIL_USER: ${{ secrets.GMAIL_USER }}
           GMAIL_APP_PASSWORD: ${{ secrets.GMAIL_APP_PASSWORD }}
+          # Iscritti nel KV privato di Cloudflare (worker/README.md). Senza queste due si usa subscribers.json.
+          ISCRITTI_URL: ${{ vars.ISCRITTI_URL }}
+          ISCRITTI_TOKEN: ${{ secrets.ISCRITTI_TOKEN }}
           # Podcast allegato alla mail: voce Gemini. Senza la chiave la mail parte senza podcast.
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           PODCAST_DIPENDENZE: ${{ steps.dipendenze_podcast.outcome || 'skipped' }}
@@ -186,6 +189,9 @@ jobs:
           # servono a rimandare la mail (rimanda_email, rigenera_podcast): senza, il login a Gmail parte vuoto
           GMAIL_USER: ${{ secrets.GMAIL_USER }}
           GMAIL_APP_PASSWORD: ${{ secrets.GMAIL_APP_PASSWORD }}
+          # Iscritti nel KV privato di Cloudflare (worker/README.md). Senza queste due si usa subscribers.json.
+          ISCRITTI_URL: ${{ vars.ISCRITTI_URL }}
+          ISCRITTI_TOKEN: ${{ secrets.ISCRITTI_TOKEN }}
           # rigenera_podcast: voce Gemini (nessuna chiamata a Claude) e Whisper per la verifica
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           PODCAST_DIPENDENZE: ${{ steps.dipendenze_podcast.outcome || 'skipped' }}
