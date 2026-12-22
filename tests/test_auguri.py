@@ -54,7 +54,7 @@ class TestPeriodo(unittest.TestCase):
 
 class TestVoce(unittest.TestCase):
     def test_apertura_e_chiusura(self):
-        with con(ACCESI):
+        with con(ACCESI), mock.patch.object(podcast, "_num_it", return_value="tre"):    # senza num2words
             t = podcast.intro(3, "Questa settimana: prova")
             self.assertTrue(t.startswith(f"Benvenuti! {TESTO}! Questa è la newsletter"))
             self.assertEqual(t.count("San Giovanni Bosco"), 1)
