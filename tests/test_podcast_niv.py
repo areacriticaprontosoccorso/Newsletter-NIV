@@ -236,7 +236,8 @@ class ReelPodcast(unittest.TestCase):
         args, kw = reel.call_args
         self.assertEqual(args[0], mp4)
         self.assertEqual(args[1], [[0, 10], [10, 60]])
-        self.assertTrue(args[2].startswith("NIV Weekly Digest — il podcast della settimana 46/2026"))
+        config_auguri = cfg.AUGURI + "\n\n" if cfg.AUGURI else ""      # nei giorni di festa stanno in testa
+        self.assertTrue(args[2].removeprefix(config_auguri).startswith("NIV Weekly Digest — il podcast della settimana 46/2026"))
         self.assertEqual(kw["saluti"], [100, 108])
 
     def test_podcast_fallito_niente_reel(self):
