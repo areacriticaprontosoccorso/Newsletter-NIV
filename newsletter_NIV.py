@@ -1180,6 +1180,11 @@ def build_html(articoli, stato, podcast_allegato=None):
     ) if loghi else ""
     credito = getattr(cfg, "PODCAST_MUSICA_CREDITO", "") if podcast_allegato and os.path.exists(
         getattr(cfg, "PODCAST_MUSICA", "") or "") else ""
+    riga_auguri = (
+        f'<tr><td style="background:{cfg.AUGURI_COLORE};padding:16px 32px;text-align:center;'
+        f'font-family:Georgia,serif;font-size:18px;font-weight:700;line-height:1.4;color:#ffffff;">'
+        f'{esc(cfg.AUGURI)}</td></tr>'
+    ) if cfg.AUGURI else ""
     riga_podcast = (
         f'      <tr><td style="background:#eef6ee;padding:14px 32px;border-bottom:1px solid #d5e5d5;">'
         f'<span style="font-family:monospace;font-size:10px;font-weight:700;letter-spacing:2px;'
@@ -1200,6 +1205,7 @@ def build_html(articoli, stato, podcast_allegato=None):
 <table width="100%" cellpadding="0" cellspacing="0" bgcolor="#eaf0ea">
   <tr><td align="center" style="padding:32px 16px;">
     <table width="640" cellpadding="0" cellspacing="0" style="max-width:640px;width:100%;">
+      {riga_auguri}
       <tr>
         <td style="background:{cfg.COLOR_DARK};padding:0;">
           <table width="100%" cellpadding="0" cellspacing="0">
@@ -1460,7 +1466,9 @@ def telegram_send_message(bot_token, chat_id, text):
 
 def build_tg_header(articoli, stato):
     wl = numero_settimana()
+    auguri = f"🎄 <b>{esc(cfg.AUGURI)}</b>\n\n" if cfg.AUGURI else ""
     testo = (
+        f"{auguri}"
         f"🫁 <b>NIV Weekly Digest</b>\n"
         f"Settimana {wl['settimana']} · {wl['giorno']} {wl['mese']} {wl['anno']}\n"
         f"<i>{esc(cfg.NOME_SERVIZIO)}</i>\n\n"

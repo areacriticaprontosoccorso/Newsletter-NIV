@@ -1,0 +1,116 @@
+"""Auguri a tempo (config.AUGURI): attivi solo nel periodo, in voce, copertine, mail, Telegram e didascalie.
+I test valgono in qualunque giorno: girano anche dentro la corsa che spedisce."""
+import os
+import re
+import sys
+import unittest
+from datetime import date
+from unittest import mock
+
+sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+import config as cfg
+import instagram
+import podcast
+import x_social
+
+nr = podcast.nr
+TESTO = ("Buone feste da parte della Medicina di Emergenza-Urgenza 2 "
+         "dell'Ospedale San Giovanni Bosco di Torino")
+ART = {"titolo": "Titolo", "titolo_it": "Titolo", "rivista": "Chest", "data": "2026", "autori": "Rossi",
+       "url": "https://pubmed.ncbi.nlm.nih.gov/1/", "pmid": "1", "doi": "", "abstract": "", "sintesi_it": "S.",
+       "rilevanza": "R.", "limite": "", "tipo": None, "origine": "niv"}
+
+
+def config_con(dal, al):
+    """config.py rieseguito con un altro periodo: gli auguri accesi o spenti a prescindere dalla data."""
+    with open(cfg.__file__, encoding="utf-8") as f:
+        src = f.read()
+    src = re.sub(r'(?m)^AUGURI_DAL .*$', f'AUGURI_DAL = "{dal}"', src)
+    src = re.sub(r'(?m)^AUGURI_AL .*$', f'AUGURI_AL = "{al}"', src)
+    ns = {"__file__": cfg.__file__, "__name__": "config_prova"}
+    exec(compile(src, cfg.__file__, "exec"), ns)
+    return ns
+
+
+ACCESI = config_con("2000-01-01", "2999-01-01")
+SPENTI = config_con("2000-01-01", "2000-01-02")
+
+
+def con(ns):
+    chiavi = [k for k in ns if k.isupper() and hasattr(cfg, k)]
+    return mock.patch.multiple(cfg, **{k: ns[k] for k in chiavi})
+
+
+class TestPeriodo(unittest.TestCase):
+    def test_solo_nei_giorni_indicati(self):
+        for g, atteso in ((21, ""), (22, TESTO), (23, TESTO), (25, TESTO), (27, TESTO), (28, ""), (30, "")):
+            self.assertEqual(cfg.auguri_del_giorno(date(2026, 12, g)), atteso, g)
+
+    def test_spenti_tutto_come_prima(self):
+        for k in ("PODCAST_INTRO", "PODCAST_CHIUSURA_SALUTI", "IG_INTESTAZIONE", "IG_PODCAST_INTESTAZIONE"):
+            self.assertNotIn("Buone feste", SPENTI[k])
+        self.assertIn("San Giovanni Bosco", SPENTI["PODCAST_INTRO"])
+
+
+class TestVoce(unittest.TestCase):
+    def test_apertura_e_chiusura(self):
+        with con(ACCESI):
+            t = podcast.intro(3, "Questa settimana: prova")
+            self.assertTrue(t.startswith(f"Benvenuti! {TESTO}! Questa è la newsletter"))
+            self.assertEqual(t.count("San Giovanni Bosco"), 1)
+            chiusura, _, n_saluti = podcast.chiusura_podcast(True)
+            self.assertTrue(chiusura.endswith(f"{TESTO}! Alla prossima."))
+            self.assertEqual(n_saluti, len(f"{TESTO}! Alla prossima.".split()))
+
+    def test_i_saluti_con_gli_auguri_entrano_nell_estratto(self):
+        self.assertIsNotNone(instagram.coda_saluti([100.0, 126.0]))
+
+
+class TestScritte(unittest.TestCase):
+    def html_mail(self):
+        if hasattr(nr, "build_tg_header"):
+            return nr.build_html([ART], {"n_niv": 1, "n_em": 0, "filtro_ko": False})
+        return nr.build_html([ART])
+
+    def telegram(self):
+        if hasattr(nr, "build_tg_header"):
+            return nr.build_tg_header([ART], {"n_niv": 1, "n_em": 0, "filtro_ko": False})
+        return nr.build_telegram_header([ART])
+
+    def test_mail_telegram_copertine(self):
+        wl, e = {"settimana": 52, "anno": 2026}, nr.esc(TESTO)
+        with con(ACCESI):
+            mail = self.html_mail()
+            self.assertLess(mail.index(e), mail.index("<h1"))
+            self.assertTrue(self.telegram().startswith(f"🎄 <b>{e}</b>"))
+            self.assertIn(e, podcast.html_copertina([ART], wl))
+            self.assertIn("Buone feste", instagram.html_copertina_iscrizione("QUJD", cfg))
+        with con(SPENTI):
+            for t in (self.html_mail(), self.telegram(), podcast.html_copertina([ART], wl),
+                      instagram.html_copertina_iscrizione("QUJD", cfg)):
+                self.assertNotIn("Buone feste", t)
+
+    def test_didascalie(self):
+        with con(ACCESI):
+            d = instagram.componi_didascalia(cfg.IG_INTESTAZIONE.format(settimana=52, anno=2026), ["A"], None,
+                                             cfg.IG_CHIUSURA, cfg.IG_HASHTAG)
+            self.assertTrue(d.startswith(TESTO + "\n\n"))
+            self.assertTrue(instagram.descrizione_reel_facebook(d, cfg).startswith(TESTO))
+            p = cfg.IG_PODCAST_INTESTAZIONE.format(settimana=52, anno=2026)
+            self.assertTrue(instagram.didascalia_intera(p, cfg).startswith(TESTO))
+            x = x_social.testo_post(d, cfg)
+            self.assertIn("Settimana 52/2026", x)
+            self.assertTrue(x.startswith(TESTO))
+            self.assertLessEqual(len(x), 280)
+
+    def test_facebook_solo_il_primo_post(self):
+        if not hasattr(nr, "testo_post_articolo"):
+            self.skipTest("post giornalieri solo in POCUS")
+        with con(ACCESI):
+            wl = {"settimana": 52, "anno": 2026}
+            self.assertTrue(nr.testo_post_articolo(ART, 1, 2, wl).startswith(TESTO))
+            self.assertNotIn(TESTO, nr.testo_post_articolo(ART, 2, 2, wl))
+
+
+if __name__ == "__main__":
+    unittest.main()
