@@ -22,9 +22,10 @@ ART = {"titolo": "Titolo", "titolo_it": "Titolo", "rivista": "Chest", "data": "2
 
 
 def config_con(dal, al):
-    """config.py rieseguito con un altro periodo: gli auguri accesi o spenti a prescindere dalla data."""
+    """config.py rieseguito con testo e periodo fissati qui: cambiarli in config.py non rompe i test."""
     with open(cfg.__file__, encoding="utf-8") as f:
         src = f.read()
+    src = re.sub(r'(?ms)^AUGURI_TESTO = .*?(?=^AUGURI_DAL )', lambda m: f"AUGURI_TESTO = {TESTO!r}\n", src)
     src = re.sub(r'(?m)^AUGURI_DAL .*$', f'AUGURI_DAL = "{dal}"', src)
     src = re.sub(r'(?m)^AUGURI_AL .*$', f'AUGURI_AL = "{al}"', src)
     ns = {"__file__": cfg.__file__, "__name__": "config_prova"}
@@ -43,8 +44,9 @@ def con(ns):
 
 class TestPeriodo(unittest.TestCase):
     def test_solo_nei_giorni_indicati(self):
+        attivi_il = config_con("2026-12-22", "2026-12-27")["auguri_del_giorno"]
         for g, atteso in ((21, ""), (22, TESTO), (23, TESTO), (25, TESTO), (27, TESTO), (28, ""), (30, "")):
-            self.assertEqual(cfg.auguri_del_giorno(date(2026, 12, g)), atteso, g)
+            self.assertEqual(attivi_il(date(2026, 12, g)), atteso, g)
 
     def test_spenti_tutto_come_prima(self):
         for k in ("PODCAST_INTRO", "PODCAST_CHIUSURA_SALUTI", "IG_INTESTAZIONE", "IG_PODCAST_INTESTAZIONE"):
