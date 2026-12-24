@@ -1,0 +1,40 @@
+name: Auguri di Natale su Telegram (una tantum)
+
+on:
+  workflow_dispatch:
+    inputs:
+      modalita:
+        description: "prova = mostra solo il nome del canale; invio = pubblica"
+        type: choice
+        options: [prova, invio]
+        default: prova
+
+permissions: {}
+
+jobs:
+  telegram:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Auguri sul canale
+        env:
+          MODALITA: ${{ inputs.modalita }}
+          TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          CHAT: ${{ secrets.TELEGRAM_CHAT_ID }}
+          TESTO: |
+            Buon Natale dalla Medicina d'Emergenza-Urgenza 🎄
+
+            Grazie per averci letto e ascoltato quest'anno. A voi e alle vostre famiglie, i nostri auguri di un sereno Natale e di un felice 2027.
+
+            Un pensiero a chi sarà di turno.
+
+            L'équipe della Medicina d'Emergenza-Urgenza
+            Ospedale San Giovanni Bosco, Torino
+        run: |
+          api="https://api.telegram.org/bot$TOKEN"
+          curl -sS --fail "$api/getChat" --data-urlencode "chat_id=$CHAT" | jq -r '"Canale: " + .result.title'
+          if [ "$MODALITA" = "invio" ]; then
+            curl -sS --fail -o natale.gif https://raw.githubusercontent.com/areacriticaprontosoccorso/newsletter-ps/main/auguri/natale.gif
+            curl -sS --fail -o /dev/null "$api/sendAnimation" --form-string "chat_id=$CHAT" --form-string "caption=$TESTO" -F "animation=@natale.gif"
+            echo "Auguri pubblicati"
+          fi
