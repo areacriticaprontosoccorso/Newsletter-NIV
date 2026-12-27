@@ -569,20 +569,36 @@ def raccogli_candidati(giorni=None):
     return candidati
 
 
+def corpo_claude(modello, max_tokens, messaggi, effort=None):
+    """Corpo della richiesta per Sonnet 5.6: il ragionamento non si puo' spegnere (accetta solo
+    "adaptive"; "disabled" e "between_tools" danno HTTP 400), si regola con output_config.effort.
+    Ragionamento e risposta stanno nello stesso max_tokens, quindi il tetto ha un margine: si
+    pagano solo i token usati davvero."""
+    return {
+        "model":         modello,
+        "max_tokens":    min(int(max_tokens * 1.5) + 2000, MAX_TOKENS_TETTO),
+        "thinking":      {"type": "adaptive"},
+        "output_config": {"effort": effort or cfg.EFFORT_CLAUDE},
+        "messages":      messaggi,
+    }
+
+
+def testo_risposta(data):
+    """L'ultimo blocco di testo: la risposta puo' iniziare con blocchi "thinking"."""
+    testi = [b.get("text", "") for b in data.get("content") or [] if b.get("type") == "text"]
+    return next((t.strip() for t in reversed(testi) if t.strip()), "")
+
+
+MAX_TOKENS_TETTO = 20000   # sotto la soglia oltre cui l'API chiede lo streaming
+
+
 def chiama_claude(prompt, max_tokens=1500, system=None):
     # NB: NON passare "temperature" e NON far terminare la conversazione con un
     # turno "assistant" di prefill: questo modello rifiuta entrambi con HTTP 400.
     # Verificato il 03/08/2026 sui log di newsletter-ps. Il formato JSON resta
     # garantito dal prompt e da _estrai_json_array, che tollera i fence markdown.
     messaggi = [{"role": "user", "content": prompt}]
-    corpo = {
-        "model":      cfg.ANTHROPIC_MODEL,
-        "max_tokens": max_tokens,
-        # Sonnet 5 ha l'adaptive thinking attivo di default: lo disattiviamo,
-        # così la risposta è solo testo e max_tokens non viene speso in thinking.
-        "thinking":   {"type": "disabled"},
-        "messages":   messaggi,
-    }
+    corpo = corpo_claude(cfg.ANTHROPIC_MODEL, max_tokens, messaggi)
     if system:
         corpo["system"] = system
     payload = json.dumps(corpo).encode("utf-8")
@@ -600,13 +616,25 @@ def chiama_claude(prompt, max_tokens=1500, system=None):
             method="POST",
         )
         try:
-            with urllib.request.urlopen(req, timeout=120) as r:
+            with urllib.request.urlopen(req, timeout=240) as r:
                 data = json.loads(r.read().decode("utf-8"))
-            blocchi = data.get("content", [])
-            testo = next((b.get("text", "") for b in blocchi if b.get("type") == "text"), "")
+            uso = data.get("usage") or {}
+            fine = data.get("stop_reason")
+            log.info(f"Claude: {uso.get('input_tokens')} token in, "
+                     f"{uso.get('output_tokens')} token out (stop: {fine})")
+            if fine == "refusal":
+                raise RuntimeError(f"Claude ha rifiutato la richiesta: {data.get('stop_details')}")
+            testo = testo_risposta(data)
+            if fine == "max_tokens" and corpo["max_tokens"] < MAX_TOKENS_TETTO:
+                # ragionamento + risposta non sono stati nel tetto: una ripetizione al massimo
+                log.warning(f"Anthropic API: risposta troncata a {corpo['max_tokens']} token, "
+                            f"riprovo con max_tokens={MAX_TOKENS_TETTO}")
+                corpo["max_tokens"] = MAX_TOKENS_TETTO
+                payload = json.dumps(corpo).encode("utf-8")
+                continue
             if not testo:
-                raise RuntimeError(f"Nessun blocco di testo nella risposta API: {str(data)[:300]}")
-            return testo.strip()
+                raise RuntimeError(f"Nessun blocco di testo nella risposta API (stop_reason={fine})")
+            return testo
         except urllib.error.HTTPError as e:
             body = e.read().decode("utf-8")
             ultimo_errore = f"Anthropic API errore {e.code}: {body[:400]}"
