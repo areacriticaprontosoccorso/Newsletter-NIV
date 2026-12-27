@@ -15,7 +15,9 @@ from datetime import datetime
 from zoneinfo import ZoneInfo
 
 ANTHROPIC_API_KEY  = os.environ.get("ANTHROPIC_API_KEY", "")
-ANTHROPIC_MODEL    = "claude-sonnet-5"
+ANTHROPIC_MODEL    = "claude-sonnet-5-6"   # dal 27/12/2026
+# Quanto ragiona il modello (low | medium | high): con Sonnet 5.6 non si puo' spegnere.
+EFFORT_CLAUDE      = "low"
 GMAIL_USER         = os.environ.get("GMAIL_USER", "")
 # La password app Google si copia con gli spazi ("abcd efgh ijkl mnop"): spazi, a capo e tab non fanno
 # parte della password, e un secret incollato male farebbe chiudere il login a Gmail.
