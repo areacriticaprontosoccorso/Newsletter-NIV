@@ -8,6 +8,7 @@ on:
       - 'avviso.py'
       - 'x_social.py'
       - 'ripubblica.py'
+      - 'installa_ffmpeg.sh'
       - 'corsi.json'
       - 'corsi.esempio.json'
       - 'newsletter_NIV.py'
@@ -105,7 +106,8 @@ jobs:
 
       - name: Installa ffmpeg (Reel per Instagram)
         continue-on-error: true
-        run: command -v ffmpeg || (sudo apt-get update && sudo apt-get install -y ffmpeg)
+        timeout-minutes: 8
+        run: bash installa_ffmpeg.sh
 
       # Podcast: Whisper (verifica della voce e sottotitoli), numeri in lettere, audio. Non
       # bloccante: se fallisce, la newsletter esce senza podcast. Il modello resta in cache.
@@ -186,7 +188,8 @@ jobs:
           # servono a rimandare la mail (rimanda_email, rigenera_podcast): senza, il login a Gmail parte vuoto
           GMAIL_USER: ${{ secrets.GMAIL_USER }}
           GMAIL_APP_PASSWORD: ${{ secrets.GMAIL_APP_PASSWORD }}
-          # rigenera_podcast: voce Gemini (nessuna chiamata a Claude) e Whisper per la verifica
+          # rigenera_podcast: voce Gemini e Whisper per la verifica; Claude solo se il copione non fu scritto
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           PODCAST_DIPENDENZE: ${{ steps.dipendenze_podcast.outcome || 'skipped' }}
           TQDM_DISABLE: '1'
