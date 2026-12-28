@@ -103,6 +103,8 @@ ora di Roma), poi sparisce da solo: detto dalla voce del podcast in apertura e i
 copertina del video e sulla prima immagine di Instagram, in testa alla mail, al primo messaggio Telegram e
 alle didascalie social. Per riusarlo basta cambiare testo e date; `AUGURI_TESTO = ""` lo spegne.
 
+Periodi successivi in `AUGURI_ALTRI`: dall\'1 al 14 gennaio 2027 il testo è «Buon 2027…» con la GIF `auguri/capodanno.gif`, in testa alla mail, prima immagine del carosello, primi 3 secondi di Reel e video del podcast (`auguri_gif.py`, uguale nei tre repository) e, per POCUS e NIV, prima della newsletter su Telegram.
+
 ## Podcast (allegato alla mail)
 
 Ogni venerdì, prima della mail, si genera il podcast della settimana: una voce, circa due minuti, come quello di EM Weekly Digest. Parte **allegato alla mail degli iscritti** come video MP4 (copertina, le schede degli articoli che scorrono mentre se ne parla, sottotitoli; in coda la locandina del corso NIV con l'invito a voce, la schermata della pagina di iscrizione per 5 secondi con «Vuoi ricevere la newsletter per mail? Registrati alla nostra pagina!» e i loghi), o come MP3 se il video supera `MAIL_MAX_MB` (15 MB). Nella mail compare la riga «Podcast».

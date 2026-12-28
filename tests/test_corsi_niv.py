@@ -24,6 +24,10 @@ def un_articolo():
 STATO = {"n_niv": 1, "n_em": 0, "filtro_ko": False}
 
 
+# Mai chiamate vere a Telegram dai test, nemmeno nei giorni della GIF degli auguri.
+patch("auguri_gif.invia_telegram", return_value=False).start()
+
+
 class MailTest(unittest.TestCase):
     def test_la_mail_non_ha_avvisi_dei_corsi(self):
         """Le locandine dei corsi vanno solo su Telegram, non nella mail."""
