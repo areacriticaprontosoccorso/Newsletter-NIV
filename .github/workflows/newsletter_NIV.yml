@@ -45,7 +45,7 @@ on:
         type: boolean
         default: false
       ripubblica_cosa:
-        description: "Cosa ripubblicare (con ripubblica_reel): ig_schede, ig_podcast, carosello, x, email (rimanda la sola mail, se e' fallita)"
+        description: "Cosa ripubblicare (con ripubblica_reel): ig_schede, ig_podcast, fb_podcast, telegram_podcast, carosello, x, email (rimanda la sola mail, se e' fallita)"
         type: string
         default: "ig_schede,ig_podcast"
       run_id:
@@ -192,6 +192,9 @@ jobs:
           ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           PODCAST_DIPENDENZE: ${{ steps.dipendenze_podcast.outcome || 'skipped' }}
+          # voce 'telegram_podcast': il podcast gia' fatto va sul canale
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
           TQDM_DISABLE: '1'
           HF_HUB_DISABLE_PROGRESS_BARS: '1'
           # prova a vuoto (dry_run): prepara anteprima e podcast, nessuna mail

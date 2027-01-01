@@ -43,7 +43,7 @@ except ImportError:
 
 log = logging.getLogger("ripubblica")
 
-VOCI = ("carosello", "ig_schede", "fb_schede", "x", "yt_schede", "ig_podcast", "fb_podcast", "yt_podcast", "yt_completo", "li_podcast", "email", "podcast_email")
+VOCI = ("carosello", "ig_schede", "fb_schede", "x", "yt_schede", "ig_podcast", "fb_podcast", "yt_podcast", "yt_completo", "li_podcast", "email", "podcast_email", "telegram_podcast")
 # Voci predefinite: quelle che di solito falliscono. In config.py (RIPUBBLICA_PREDEFINITE) si adattano
 # al repository (POCUS non ha il podcast). fb_podcast non e' predefinito: ripubblicarlo crea doppioni.
 PREDEFINITE = getattr(cfg, "RIPUBBLICA_PREDEFINITE", "ig_schede,ig_podcast")
@@ -261,6 +261,28 @@ def podcast_e_mail(articoli, wl):
         return 1
 
 
+def podcast_su_telegram(articoli, wl):
+    """Voce 'telegram_podcast': manda sul canale il podcast gia' fatto della corsa, senza rifare la
+    voce. Va usata solo se sul canale non e' ancora uscito. 0 se inviato (o prova a vuoto), 1 altrimenti."""
+    invia = getattr(nr, "invia_podcast_telegram", None)
+    if invia is None:
+        log.error("Telegram: la voce 'telegram_podcast' non e' disponibile in questo repository")
+        return 1
+    try:
+        with open(cfg.PODCAST_ESITO, encoding="utf-8") as f:
+            esito = json.load(f)
+    except (OSError, ValueError):
+        esito = {}
+    podcast = {k: esito[k] for k in ("mp4", "mp3") if esito.get(k) and os.path.exists(esito[k])}
+    if not esito.get("ok") or not podcast:
+        log.error("Telegram: nella corsa non c'e' un podcast riuscito, non invio nulla")
+        return 1
+    if cfg.DRY_RUN:
+        log.info(f"Telegram (prova a vuoto): podcast {', '.join(sorted(podcast))}")
+        return 0
+    return 0 if invia(podcast, wl, len(articoli)) else 1
+
+
 def main():
     # il log (schermo e newsletter.log) e' gia' impostato da newsletter_rss
     voci = voci_da_ripubblicare(os.environ.get("RIPUBBLICA_COSA", ""))
@@ -288,7 +310,9 @@ def main():
             except Exception as e:
                 log.error(f"Email: non rimandata ({e})")
                 esito = 1
-    voci = voci - {"email", "podcast_email"}
+    if "telegram_podcast" in voci:
+        esito = podcast_su_telegram(articoli, wl) or esito
+    voci = voci - {"email", "podcast_email", "telegram_podcast"}
     if voci:
         cfg.SOLO_REEL = voci
         parametri = inspect.signature(nr.pubblica_instagram).parameters
